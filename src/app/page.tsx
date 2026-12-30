@@ -384,7 +384,7 @@ export default function HomePage() {
             <h2 className="lx-h2">{t(<>حنا، <span className="lx-grad">بأنفسنا.</span></>, <>Us, <span className="lx-grad">directly.</span></>)}</h2>
             <p className="lx-lede" style={{ marginTop: 16 }}>{t("تتكلم مع نفس الفريق اللي يصمم ويبني موقعك، بدون وسطاء. نسمع فكرتك، نشتغل عليها بعناية، ونشرح لك كل خطوة ببساطة.", "You talk directly with the team designing and building your site. We listen, build carefully, and explain every step in plain language.")}</p>
             <div className="lx-stats">
-              <div className="lx-stat"><b>2–3</b><span>{t("أسابيع لين يطلق موقعك", "weeks until launch")}</span></div>
+              <div className="lx-stat"><b><span dir="ltr">2–3</span></b><span>{t("أسابيع لين يطلق موقعك", "weeks until launch")}</span></div>
               <div className="lx-stat lx-stat--mint"><b>100%</b><span>{t("الموقع ملكك بالكامل", "yours when we hand over")}</span></div>
             </div>
             <div className="lx-feats">
