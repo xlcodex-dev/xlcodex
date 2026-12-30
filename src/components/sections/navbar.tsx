@@ -3,13 +3,16 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { useTheme } from "next-themes";
 import { BYALAM_NAV } from "@/data/xlcodex-data";
 import { useLanguage } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const { locale, toggleLocale, t } = useLanguage();
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState("home");
@@ -17,6 +20,12 @@ export function Navbar() {
   const scrolledRef = useRef(false);
   const activeRef = useRef("home");
   const pathname = usePathname();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isDark = mounted && resolvedTheme === "dark";
 
   useEffect(() => {
     let rafId = 0;
@@ -65,7 +74,7 @@ export function Navbar() {
     cn(
       "inline-flex min-h-[42px] items-center rounded-full px-[14px] text-[14.5px] font-semibold transition-all duration-[250ms] ease-[cubic-bezier(.22,1,.36,1)]",
       active
-        ? "bg-[var(--ink)] text-white shadow-[0_6px_16px_-8px_rgba(11,11,9,0.45)]"
+        ? "bg-[var(--ink)] text-white shadow-[0_6px_16px_-8px_rgba(11,11,9,0.45)] dark:bg-[var(--emerald)] dark:text-[#062115]"
         : "text-[var(--ink-2)] hover:-translate-y-[1px] hover:bg-[var(--paper)] hover:text-[var(--ink)]"
     );
 
@@ -84,8 +93,8 @@ export function Navbar() {
           className={cn(
             "mx-auto flex h-[62px] max-w-[1120px] items-center gap-[10px] rounded-[22px] border px-3 py-[7px] backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-200",
             scrolled
-              ? "border-[var(--line-2)] bg-white/[0.94] shadow-[0_22px_54px_-26px_rgba(11,11,9,0.28)]"
-              : "border-[var(--line)] bg-white/[0.84] shadow-[var(--shadow-soft)]"
+              ? "border-[var(--line-2)] bg-white/[0.94] shadow-[0_22px_54px_-26px_rgba(11,11,9,0.28)] dark:bg-[#131815]/[0.94]"
+              : "border-[var(--line)] bg-white/[0.84] shadow-[var(--shadow-soft)] dark:bg-[#131815]/[0.84]"
           )}
         >
           <Link href="/" className="group flex min-h-[44px] items-center gap-[10px]" aria-label="xlcodex">
@@ -129,9 +138,17 @@ export function Navbar() {
           </Link>
           <button
             type="button"
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            aria-label={t("تبديل الوضع الداكن", "Toggle dark mode")}
+            className="ms-auto grid size-[44px] place-items-center rounded-[14px] border border-[var(--line)] bg-white text-[var(--ink)] transition-[border-color,transform] duration-200 hover:-translate-y-[1px] hover:border-[var(--ink)] dark:bg-[#1a211d] min-[1041px]:ms-0"
+          >
+            {isDark ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+          <button
+            type="button"
             onClick={toggleLocale}
             aria-label="Language"
-            className="ms-auto grid h-[44px] min-w-[44px] place-items-center rounded-[14px] border border-[var(--line)] bg-white px-[10px] text-[13.5px] font-bold transition-all duration-[250ms] ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-[1px] hover:border-[var(--ink)] min-[1041px]:ms-0"
+            className="grid h-[44px] min-w-[44px] place-items-center rounded-[14px] border border-[var(--line)] bg-white px-[10px] text-[13.5px] font-bold transition-[border-color,transform] duration-200 hover:-translate-y-[1px] hover:border-[var(--ink)] dark:bg-[#1a211d]"
           >
             {locale === "ar" ? "EN" : "عربي"}
           </button>
@@ -146,7 +163,7 @@ export function Navbar() {
         </header>
 
         {open && (
-          <div className="lx-rise fixed inset-x-4 top-[86px] z-[70] rounded-[24px] border border-[var(--line)] bg-white/[0.97] p-3 shadow-[var(--shadow-float)] backdrop-blur-[18px]">
+          <div className="lx-rise fixed inset-x-4 top-[86px] z-[70] rounded-[24px] border border-[var(--line)] bg-white/[0.97] p-3 shadow-[var(--shadow-float)] backdrop-blur-[18px] dark:bg-[#131815]/[0.97]">
             {BYALAM_NAV.map((item) => (
               <Link
                 key={item.id}

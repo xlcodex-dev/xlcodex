@@ -293,3 +293,84 @@ body {
   .lx-reveal { opacity: 1; transform: none; transition: none; }
   .lx-ticker__row, .lx-tech, .lx-ribbon__track, .lx-float, .lx-rise, .lx-dot::after, .lx-dot-ring::after, .lx-blob, .lx-compare__handle, .lx-night::before { animation: none !important; }
 }
+
+/* =========================================================
+   Dark Mode — Deep Obsidian + Emerald Accent
+   ========================================================= */
+.dark {
+  --paper: #0b0e0d;
+  --paper-2: #151a18;
+  --ink: #f1f4f2;
+  --ink-2: #a5b0aa;
+  --ink-3: #76837c;
+  --line: #232b27;
+  --line-2: #313c36;
+  --emerald-deep: #34d399;
+  --mint-soft: rgba(0, 188, 109, 0.16);
+  --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 50px -24px rgba(0, 0, 0, 0.65);
+  --shadow-float: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
+}
+
+.dark .lx-btn { background: var(--emerald); color: #062115; }
+.dark .lx-btn__disc { background: #062115; color: var(--emerald-bright); }
+.dark .lx-btn--green { color: #062115; }
+.dark .lx-btn--green .lx-btn__disc { background: #062115; color: #fff; }
+.dark .lx-btn--light { background: #141a17; color: var(--ink); border-color: var(--line-2); }
+.dark .lx-btn--light .lx-btn__disc { background: #1f2723; color: var(--ink); }
+
+.dark .lx-chip { background: rgba(20, 26, 23, 0.9); border-color: var(--line-2); }
+.dark .lx-mark { background: linear-gradient(transparent 14%, rgba(0, 188, 109, 0.28) 14% 92%, transparent 92%); }
+.dark .lx-on-green .lx-mark { background: linear-gradient(transparent 14%, #fff 14% 92%, transparent 92%); color: #062115; }
+.dark .lx-on-green, .dark .lx-cta .lx-h2 { color: #062115; }
+
+.dark .lx-tab,
+.dark .lx-vtab,
+.dark .lx-scard,
+.dark .lx-feat,
+.dark .lx-q,
+.dark .lx-panel {
+  background: #131815;
+  border-color: var(--line);
+  color: var(--ink);
+}
+.dark .lx-tab.is-on,
+.dark .lx-vtab.is-on {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #062115;
+}
+.dark .lx-tab.is-on em,
+.dark .lx-vtab.is-on i {
+  background: #062115;
+  color: var(--emerald-bright);
+}
+.dark .lx-scard:hover {
+  background: #1b241f;
+  border-color: rgba(0, 188, 109, 0.45);
+}
+.dark .lx-scard__ico { background: #1d2521; color: var(--ink); }
+.dark .lx-scard:hover .lx-scard__ico { color: #062115; }
+
+.dark .lx-case {
+  background: linear-gradient(135deg, #131815 55%, rgba(0, 188, 109, 0.14));
+  border-color: rgba(0, 188, 109, 0.35);
+}
+.dark .lx-stat { background: #161d19; border: 1px solid var(--line); }
+.dark .lx-stat--mint { background: linear-gradient(135deg, #0e3322, #12281e); color: var(--ink); border-color: rgba(0, 188, 109, 0.35); }
+.dark .lx-stat--mint b { color: var(--emerald-bright); }
+.dark .lx-q i { background: #1d2521; color: var(--ink); }
+.dark .lx-q.is-on i { background: var(--emerald); color: #062115; }
+.dark .lx-glass { background: rgba(19, 24, 21, 0.88); border-color: rgba(255, 255, 255, 0.1); color: var(--ink); }
+
+/* Keep logo pills light in dark mode so dark SVG brand marks stay readable */
+.dark .lx-ticker__logo,
+.dark .lx-tile {
+  background: #f4f6f5;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dark .lx-cbtn--ink { background: #062115; color: #fff; border-color: #062115; }
+.dark .lx-ribbon--dark { background: #161d19; border-block: 1px solid var(--line); }
+.dark .lx-compare__handle { background: #062115; }
+.dark .lx-pill { background: #1f2723; color: #fff; }
+.dark .lx-pill--g { background: var(--emerald); color: #062115; }

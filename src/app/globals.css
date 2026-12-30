@@ -105,7 +105,7 @@
 }
 
 /* Dark Mode: xlcodex Obsidian Charcoal Studio */
-.dark-disabled {
+.dark {
   --background: #08090C;
   --foreground: #F2F5F8;
   --card: #13171F;

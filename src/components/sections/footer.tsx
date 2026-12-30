@@ -12,7 +12,7 @@ export function Footer() {
   const navLinkCls =
     "block py-[5px] text-[15px] text-[var(--ink-2)] transition-all duration-[250ms] ease-[cubic-bezier(.22,1,.36,1)] hover:text-[var(--emerald-deep)] hover:-translate-x-1 ltr:hover:translate-x-1";
   const socCls =
-    "grid size-[44px] place-items-center rounded-[14px] border border-[var(--line)] bg-white text-[13px] font-extrabold transition-all duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-[3px] hover:border-[var(--ink)] hover:shadow-[var(--shadow-soft)]";
+    "grid size-[44px] place-items-center rounded-[14px] border border-[var(--line)] bg-white text-[13px] font-extrabold text-[var(--ink)] transition-all duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-[3px] hover:border-[var(--ink)] hover:shadow-[var(--shadow-soft)] dark:bg-[#131815] dark:hover:border-[var(--emerald)]";
 
   return (
     <footer className="pt-[clamp(64px,8vw,110px)]">
