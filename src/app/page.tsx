@@ -178,7 +178,11 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <h1 className="lx-h1" style={{ marginTop: 32 }}>
+          <h1
+            className="lx-h1"
+            style={{ marginTop: 32 }}
+            aria-label={t("نُصمّم موقعك على مقاس شُغلك.", "We design your site around your business.")}
+          >
             {t(
               <>نُصمّم موقعك على مقاس{" "}<span className="lx-grad">شُغلك.</span></>,
               <>We design your site around{" "}<span className="lx-grad">your business.</span></>
@@ -229,7 +233,10 @@ export default function HomePage() {
         <div className="lx-shell lx-center">
           <div className="lx-reveal">
             <span className="lx-kicker">{t("نماذج حية وتجريبية", "Live concept demos")}</span>
-            <h2 className="lx-h2">
+            <h2
+              className="lx-h2"
+              aria-label={t("أعمالنا ونماذجنا", "Our work & demos")}
+            >
               {t(
                 <>أعمالنا{" "}<span className="lx-grad">ونماذجنا</span></>,
                 <>Our work &{" "}<span className="lx-grad">demos</span></>
@@ -271,7 +278,7 @@ export default function HomePage() {
               <p style={{ color: "var(--ink-2)" }}>{L(project.story)}</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 {project.metrics.map((m) => (
-                  <span key={m.value + m.label.en} className="lx-pill lx-pill--g">{m.value} · {L(m.label)}</span>
+                  <span key={m.value.en + m.label.en} className="lx-pill lx-pill--g">{L(m.value)} · {L(m.label)}</span>
                 ))}
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "center", paddingTop: 4 }}>
@@ -306,7 +313,10 @@ export default function HomePage() {
         <div className="lx-shell">
           <div className="lx-center lx-reveal">
             <span className="lx-kicker">{t("ابدأ باللي تحتاجه", "Start with what you need")}</span>
-            <h2 className="lx-h2">
+            <h2
+              className="lx-h2"
+              aria-label={t("وش يحتاج مشروعك؟", "What does your project need?")}
+            >
               {t(
                 <>وش يحتاج{" "}<span className="lx-grad">مشروعك؟</span></>,
                 <>What does your{" "}<span className="lx-grad">project need?</span></>
@@ -364,7 +374,10 @@ export default function HomePage() {
         <div className="lx-shell">
           <div className="lx-center lx-reveal">
             <span className="lx-kicker">{t("خدماتنا", "Services")}</span>
-            <h2 className="lx-h2">
+            <h2
+              className="lx-h2"
+              aria-label={t("خدمة واضحة لكل شغل", "Clear services for your business")}
+            >
               {t(
                 <><span className="lx-mark">خدمة</span>{" "}واضحة لكل شغل</>,
                 <>Clear{" "}<span className="lx-mark">services</span>{" "}for your business</>
@@ -407,7 +420,10 @@ export default function HomePage() {
       <section id="process" className="lx-night lx-reveal scroll-mt-24">
         <div className="lx-shell">
           <span className="lx-kicker">{t("كيف نشتغل", "How we work")}</span>
-          <h2 className="lx-h2">
+          <h2
+            className="lx-h2"
+            aria-label={t("من أول رسالة لين موقعك يشتغل", "From first message to a live site")}
+          >
             {t(
               <>من أول رسالة<br />لين{" "}<span className="lx-grad">موقعك يشتغل</span></>,
               <>From first message<br />to a{" "}<span className="lx-grad">live site</span></>
@@ -459,7 +475,10 @@ export default function HomePage() {
         <div className="lx-shell lx-about">
           <div className="lx-reveal">
             <span className="lx-kicker">{t("مين يشتغل على مشروعك؟", "Who works on your project?")}</span>
-            <h2 className="lx-h2">
+            <h2
+              className="lx-h2"
+              aria-label={t("حنّا، بأنفسنا.", "Us, directly.")}
+            >
               {t(
                 <>حنّا،{" "}<span className="lx-grad">بأنفسنا.</span></>,
                 <>Us,{" "}<span className="lx-grad">directly.</span></>
@@ -523,7 +542,10 @@ export default function HomePage() {
         <div className="lx-shell">
           <div className="lx-center lx-reveal">
             <span className="lx-kicker">{t("أسئلة تتكرر", "FAQ")}</span>
-            <h2 className="lx-h2">
+            <h2
+              className="lx-h2"
+              aria-label={t("عندك سؤال؟", "Have a question?")}
+            >
               {t(
                 <>عندك{" "}<span className="lx-grad">سؤال؟</span></>,
                 <>Have a{" "}<span className="lx-grad">question?</span></>
@@ -548,7 +570,10 @@ export default function HomePage() {
       <section className="lx-cta lx-on-green lx-reveal">
         <div className="lx-shell lx-cta__grid">
           <div>
-            <h2 className="lx-h2">
+            <h2
+              className="lx-h2"
+              aria-label={t("خلنا نبني موقعك سريع وجاهز.", "Let's get your site live and fast.")}
+            >
               {t(
                 <>خلنا نبني موقعك{" "}<span className="lx-mark">سريع وجاهز.</span></>,
                 <>Let&apos;s get your site{" "}<span className="lx-mark">live and fast.</span></>

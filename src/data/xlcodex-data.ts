@@ -23,7 +23,7 @@ export interface CaseStudyProject {
   wide?: boolean;
   liveUrl: string;
   quoteServiceId: string;
-  metrics: { label: BilingualText; value: string }[];
+  metrics: { label: BilingualText; value: BilingualText }[];
 }
 
 export interface ServiceRowItem {
@@ -120,8 +120,8 @@ export const PORTFOLIO_PROJECTS: CaseStudyProject[] = [
     liveUrl: "https://bgp0.github.io/dental-clinic-website/",
     quoteServiceId: "clinic",
     metrics: [
-      { label: { ar: "نوع المشروع", en: "Project Type" }, value: "Demo" },
-      { label: { ar: "الحجز الأونلاين", en: "Online Booking" }, value: "Yes" },
+      { label: { ar: "نوع المشروع", en: "Project Type" }, value: { ar: "تجريبي", en: "Demo" } },
+      { label: { ar: "الحجز الأونلاين", en: "Online Booking" }, value: { ar: "متوفر", en: "Yes" } },
     ],
   },
   {
@@ -164,8 +164,8 @@ export const PORTFOLIO_PROJECTS: CaseStudyProject[] = [
     liveUrl: "https://bgp0.github.io/delivery-company-website/",
     quoteServiceId: "corporate",
     metrics: [
-      { label: { ar: "نوع المشروع", en: "Project Type" }, value: "Demo" },
-      { label: { ar: "تتبع الشحنات", en: "Parcel Tracking" }, value: "Live UI" },
+      { label: { ar: "نوع المشروع", en: "Project Type" }, value: { ar: "تجريبي", en: "Demo" } },
+      { label: { ar: "تتبع الشحنات", en: "Parcel Tracking" }, value: { ar: "واجهة حية", en: "Live UI" } },
     ],
   },
   {
@@ -208,8 +208,8 @@ export const PORTFOLIO_PROJECTS: CaseStudyProject[] = [
     liveUrl: "https://bgp0.github.io/weathernow-dashboard/",
     quoteServiceId: "custom",
     metrics: [
-      { label: { ar: "رسم حراري", en: "Hourly Chart" }, value: "24h" },
-      { label: { ar: "التوقعات", en: "Forecast" }, value: "7 Days" },
+      { label: { ar: "رسم حراري", en: "Hourly Chart" }, value: { ar: "24 ساعة", en: "24h" } },
+      { label: { ar: "التوقعات", en: "Forecast" }, value: { ar: "7 أيام", en: "7 Days" } },
     ],
   },
   {
@@ -252,8 +252,8 @@ export const PORTFOLIO_PROJECTS: CaseStudyProject[] = [
     liveUrl: "https://bgp0.github.io/salon-booking-admin/",
     quoteServiceId: "clinic",
     metrics: [
-      { label: { ar: "لوحة الإدارة", en: "Admin Panel" }, value: "Included" },
-      { label: { ar: "ملفات المختصات", en: "Stylists" }, value: "Yes" },
+      { label: { ar: "لوحة الإدارة", en: "Admin Panel" }, value: { ar: "مشمولة", en: "Included" } },
+      { label: { ar: "ملفات المختصات", en: "Stylists" }, value: { ar: "متوفر", en: "Yes" } },
     ],
   },
 ];

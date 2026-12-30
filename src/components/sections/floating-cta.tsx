@@ -21,11 +21,12 @@ export function FloatingCta() {
       href="/quote/request"
       aria-label={t("اطلب عرض سعر", "Request a quote")}
       className={cn(
-        "fixed bottom-4 end-4 z-50 inline-flex h-[52px] items-center gap-2.5 rounded-full bg-[#0b0b09] py-1.5 pe-4 ps-1.5 text-[14.5px] font-bold text-white shadow-[0_18px_40px_-16px_rgba(11,11,9,0.65)] transition-[transform,opacity] duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-[2px] dark:border dark:border-[var(--line-2)] dark:bg-[#1a221e] sm:bottom-[22px] sm:end-[22px] sm:h-[58px] sm:pe-5 sm:ps-2 sm:text-[15px]",
+        // Desktop-only (lg+) so narrow/mobile viewports (360–640px) never get covered by a floating pill
+        "fixed bottom-[22px] end-[22px] z-50 hidden h-[58px] items-center gap-2.5 rounded-full bg-[#0b0b09] py-1.5 pe-5 ps-2 text-[15px] font-bold text-white shadow-[0_18px_40px_-16px_rgba(11,11,9,0.65)] transition-[transform,opacity] duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-[2px] dark:border dark:border-[var(--line-2)] dark:bg-[#1a221e] lg:inline-flex",
         !visible && "pointer-events-none translate-y-4 opacity-0"
       )}
     >
-      <span className="relative grid size-[38px] shrink-0 place-items-center rounded-full bg-[#1b221e] sm:size-[42px]">
+      <span className="relative grid size-[42px] shrink-0 place-items-center rounded-full bg-[#1b221e]">
         <img src="/logos/xlcodex-monogram-light.svg" alt="" className="size-full rounded-full object-cover" />
       </span>
       <span>{t("اطلب عرض سعر", "Request a quote")}</span>

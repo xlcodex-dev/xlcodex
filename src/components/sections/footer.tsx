@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { BYALAM_NAV, SERVICE_ROWS } from "@/data/xlcodex-data";
-import { CONTACT_EMAIL, CONTACT_EMAIL_URL, FACEBOOK_URL, GITHUB_URL, LINKEDIN_URL, X_URL } from "@/lib/contact";
+import { CONTACT_EMAIL, CONTACT_EMAIL_URL, FACEBOOK_URL, GITHUB_URL, LINKEDIN_URL, WHATSAPP_URL, X_URL } from "@/lib/contact";
 import { useLanguage } from "@/lib/i18n";
 
 function FacebookIcon() {
@@ -110,6 +110,11 @@ export function Footer() {
           <div>
             <h5 className="mb-[14px] text-[14px] font-extrabold text-[var(--ink-2)]">{t("تواصل", "Contact")}</h5>
             <nav aria-label={t("روابط التواصل", "Contact links")}>
+              {WHATSAPP_URL && (
+                <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className={navLinkCls}>
+                  {t("كلمنا على واتساب", "Chat on WhatsApp")}
+                </a>
+              )}
               <a href={CONTACT_EMAIL_URL} dir="ltr" className={navLinkCls}>{CONTACT_EMAIL}</a>
               <Link href="/quote/request" className={navLinkCls}>{t("اطلب عرض سعر", "Request a quote")}</Link>
             </nav>
