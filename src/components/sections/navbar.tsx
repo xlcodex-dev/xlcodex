@@ -136,15 +136,14 @@ export function Navbar() {
             })}
           </nav>
 
-          <Link
-            href="/quote/request"
-            className="lx-btn lx-btn--green lx-btn--sm hidden min-[1041px]:inline-flex"
-          >
-            <span>{t("ابدأ مشروعك", "Start a project")}</span>
-            <span className="lx-btn__disc" aria-hidden="true">
-              <ArrowUpRight size={16} />
-            </span>
-          </Link>
+          <div className="hidden min-[1041px]:block">
+            <Link href="/quote/request" className="lx-btn lx-btn--green lx-btn--sm whitespace-nowrap">
+              <span>{t("ابدأ مشروعك", "Start a project")}</span>
+              <span className="lx-btn__disc" aria-hidden="true">
+                <ArrowUpRight size={16} />
+              </span>
+            </Link>
+          </div>
           <button
             type="button"
             onClick={() => setTheme(isDark ? "light" : "dark")}

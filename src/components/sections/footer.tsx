@@ -49,7 +49,7 @@ export function Footer() {
     "grid size-[44px] place-items-center rounded-[14px] border border-[var(--line)] bg-white text-[var(--ink)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-[3px] hover:border-[var(--emerald)] hover:shadow-[var(--shadow-soft)] dark:bg-[#131815]";
 
   return (
-    <footer className="pt-[clamp(64px,8vw,110px)] pb-24 sm:pb-6">
+    <footer className="pt-[clamp(64px,8vw,110px)] pb-28">
       <div className="mx-auto w-full max-w-[1280px] px-[clamp(16px,4vw,44px)]">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>

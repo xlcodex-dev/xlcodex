@@ -123,6 +123,7 @@ function QuoteRequestForm() {
                         <button
                           key={opt.id}
                           type="button"
+                          aria-pressed={projectType === opt.id}
                           onClick={() => setProjectType(opt.id)}
                           className={optionCls(projectType === opt.id)}
                         >
@@ -171,6 +172,7 @@ function QuoteRequestForm() {
                       <button
                         key={opt.id}
                         type="button"
+                        aria-pressed={service === opt.id}
                         onClick={() => setService(opt.id)}
                         className={cn(optionCls(service === opt.id), "flex items-center justify-between")}
                       >
@@ -195,6 +197,7 @@ function QuoteRequestForm() {
                         <button
                           key={opt.id}
                           type="button"
+                          aria-pressed={timeline === opt.id}
                           onClick={() => setTimeline(opt.id)}
                           className={cn(optionCls(timeline === opt.id), "text-center text-xs sm:text-sm")}
                         >
@@ -211,6 +214,7 @@ function QuoteRequestForm() {
                     <div className="flex flex-col gap-2.5">
                       <button
                         type="button"
+                        aria-pressed={bilingual}
                         onClick={() => setBilingual((v) => !v)}
                         className={cn(optionCls(bilingual), "flex items-center justify-between")}
                       >
@@ -219,6 +223,7 @@ function QuoteRequestForm() {
                       </button>
                       <button
                         type="button"
+                        aria-pressed={dualTheme}
                         onClick={() => setDualTheme((v) => !v)}
                         className={cn(optionCls(dualTheme), "flex items-center justify-between")}
                       >
