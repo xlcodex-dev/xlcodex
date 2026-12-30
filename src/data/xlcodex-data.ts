@@ -9,19 +9,26 @@ export interface CaseStudyProject {
   category: BilingualText;
   client: BilingualText;
   year: string;
+  isDemo: boolean;
   headline: BilingualText;
   story: BilingualText;
+  problem: BilingualText;
+  build: BilingualText;
+  features: BilingualText[];
+  technologies: string[];
   tags: BilingualText[];
   coverImage: string;
   galleryImages: string[];
   featuredRow: 1 | 2;
   wide?: boolean;
-  liveUrl?: string;
+  liveUrl: string;
+  quoteServiceId: string;
   metrics: { label: BilingualText; value: string }[];
 }
 
 export interface ServiceRowItem {
   number: string;
+  serviceId: string;
   title: BilingualText;
   description: BilingualText;
   deliverables: BilingualText[];
@@ -45,18 +52,7 @@ export const BYALAM_NAV = [
   { id: "why", ar: "مين حنّا؟", en: "Who We Are", href: "/#why-xlcodex" },
   { id: "projects", ar: "أعمالنا", en: "Our Work", href: "/#projects" },
   { id: "services", ar: "خدماتنا", en: "Services", href: "/#services" },
-  { id: "process", ar: "كيف نعمل؟", en: "Process", href: "/#process" },
-];
-
-export const CLIENT_MARKS = [
-  { name: "ALMADAR MED", tag: "Clinics" },
-  { name: "ROAST CRAFT", tag: "Commerce" },
-  { name: "NUKHBA GROUP", tag: "Corporate" },
-  { name: "SAJ KITCHEN", tag: "QR Menu" },
-  { name: "RAWAD CRM", tag: "SaaS" },
-  { name: "AWJ REALTY", tag: "Identity" },
-  { name: "MASAR LOGISTICS", tag: "Dashboard" },
-  { name: "QIMMA LABS", tag: "Next.js" },
+  { id: "process", ar: "كيف نشتغل؟", en: "Process", href: "/#process" },
 ];
 
 export interface PartnerLeader {
@@ -85,15 +81,34 @@ export const PARTNER_LEADERS: PartnerLeader[] = [
 export const PORTFOLIO_PROJECTS: CaseStudyProject[] = [
   {
     slug: "brightsmile-dental",
-    title: { ar: "عيادة BrightSmile للأسنان", en: "BrightSmile Dental Clinic" },
-    category: { ar: "موقع عيادة وحجز", en: "Dental Clinic" },
-    client: { ar: "عيادة BrightSmile", en: "BrightSmile Dental Clinic" },
+    title: { ar: "عيادة برايت سمايل للأسنان", en: "BrightSmile Dental Clinic" },
+    category: { ar: "نموذج موقع عيادة", en: "Dental Clinic Demo" },
+    client: { ar: "نموذج تجريبي لعيادة أسنان", en: "Concept Demo — Dental Clinic" },
     year: "2026",
-    headline: { ar: "حجز مواعيد أونلاين وتجربة عيادة واضحة", en: "Online Booking for Modern Dental Care" },
-    story: {
-      ar: "موقع متكامل لعيادة أسنان يعرض خدمات الزراعة، التقويم، التبييض، الفينير، علاج العصب وطب أسنان الأطفال مع نظام حجز مواعيد مباشر.",
-      en: "A full dental clinic website showcasing implants, orthodontics, whitening, veneers, root canal, and pediatric dentistry with online appointment booking.",
+    isDemo: true,
+    headline: {
+      ar: "عرض واضح لخدمات العيادة مع حجز موعد أونلاين",
+      en: "Clear clinic services with online appointment booking",
     },
+    story: {
+      ar: "نموذج تجريبي لموقع عيادة أسنان يعرض الزراعة، التقويم، التبييض، الفينير، علاج العصب وطب أسنان الأطفال مع نموذج حجز مواعيد سهل من الجوال والكمبيوتر.",
+      en: "An interactive dental clinic demo showcasing implants, orthodontics, whitening, veneers, root canal, and pediatric dentistry with a simple online booking flow.",
+    },
+    problem: {
+      ar: "كثير من مواقع العيادات تكون زحمة ومشتتة، فيصعب على المريض يلقى الخدمة المناسبة أو يحجز موعد بسرعة من الجوال.",
+      en: "Many clinic websites feel cluttered, making it hard for patients to find the right treatment or book quickly on mobile.",
+    },
+    build: {
+      ar: "بنينا واجهة هادية ومرتبة تقسّم خدمات الأسنان بوضوح وتوصل المريض لنموذج الحجز خلال خطوة واحدة.",
+      en: "We built a calm, structured interface that organizes treatments clearly and leads visitors to the booking form in one step.",
+    },
+    features: [
+      { ar: "عرض واضح لكل خدمات وتخصصات الأسنان", en: "Structured sections for all dental services" },
+      { ar: "نموذج حجز مواعيد أونلاين بسيط وسريع", en: "Simple online appointment booking form" },
+      { ar: "تصميم متجاوب ومريح على الجوال والكمبيوتر", en: "Responsive layout across mobile and desktop" },
+      { ar: "قسم واضح للثقة ومعلومات التواصل ومواعيد العمل", en: "Clear clinic details, hours, and contact section" },
+    ],
+    technologies: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
     tags: [
       { ar: "عيادات أسنان", en: "Dental Clinic" },
       { ar: "حجز مواعيد", en: "Online Booking" },
@@ -103,22 +118,42 @@ export const PORTFOLIO_PROJECTS: CaseStudyProject[] = [
     featuredRow: 1,
     wide: true,
     liveUrl: "https://bgp0.github.io/dental-clinic-website/",
+    quoteServiceId: "clinic",
     metrics: [
-      { label: { ar: "معاينة حية", en: "Live Demo" }, value: "Online" },
-      { label: { ar: "حجز إلكتروني", en: "Booking Flow" }, value: "Yes" },
+      { label: { ar: "نوع المشروع", en: "Project Type" }, value: "Demo" },
+      { label: { ar: "الحجز الأونلاين", en: "Online Booking" }, value: "Yes" },
     ],
   },
   {
     slug: "swiftbox-logistics",
-    title: { ar: "SwiftBox للشحن واللوجستيات", en: "SwiftBox Logistics" },
-    category: { ar: "موقع شركة شحن", en: "Logistics" },
-    client: { ar: "SwiftBox Logistics", en: "SwiftBox Logistics" },
+    title: { ar: "سويفت بوكس للشحن والتوصيل", en: "SwiftBox Logistics" },
+    category: { ar: "نموذج موقع شحن", en: "Logistics Demo" },
+    client: { ar: "نموذج تجريبي لشركة شحن", en: "Concept Demo — Logistics" },
     year: "2026",
-    headline: { ar: "تتبع الشحنات والأسعار في واجهة سريعة", en: "Fast Delivery With Live Parcel Tracking" },
-    story: {
-      ar: "موقع لشركة توصيل ولوجستيات يتضمن تتبع الشحنات، استعراض الخدمات وجداول الأسعار بتصميم واضح وسريع الاستجابة.",
-      en: "A fast, reliable delivery company website featuring parcel tracking, service tiers, and clear pricing tables.",
+    isDemo: true,
+    headline: {
+      ar: "تتبع الشحنات وجداول الأسعار في واجهة سريعة",
+      en: "Parcel tracking and pricing in a clean interface",
     },
+    story: {
+      ar: "نموذج تجريبي لموقع شركة شحن وتوصيل يشمل تتبع الطرود، استعراض باقات الخدمات، وجداول أسعار واضحة تسهل على العميل اتخاذ القرار.",
+      en: "A fictional delivery company website demo featuring parcel tracking, service tiers, and clear pricing tables.",
+    },
+    problem: {
+      ar: "عملاء شركات الشحن يبون يعرفون سعر الشحنة وحالتها بسرعة بدون لف ودوران بين صفحات كثيرة.",
+      en: "Delivery customers want instant answers on pricing and parcel status without digging through multiple pages.",
+    },
+    build: {
+      ar: "جمعنا خانة تتبع الشحنة والخدمات وجداول الأسعار في صفحة واضحة وسريعة الفتح على الجوال.",
+      en: "We combined parcel tracking, delivery services, and pricing tables into one fast, scannable layout.",
+    },
+    features: [
+      { ar: "واجهة تتبع شحنات واضحة وسهلة الاستخدام", en: "Clear parcel tracking experience" },
+      { ar: "عرض باقات الشحن والخدمات حسب السرعة والتغطية", en: "Tiered service breakdown by speed and coverage" },
+      { ar: "جداول أسعار مفهومة بدون تفاصيل معقدة", en: "Easy-to-read pricing tables" },
+      { ar: "أداء سريع وتجربة متناسقة على كل الشاشات", en: "Fast loading across desktop and mobile" },
+    ],
+    technologies: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
     tags: [
       { ar: "شحن وتوصيل", en: "Delivery" },
       { ar: "تتبع شحنات", en: "Parcel Tracking" },
@@ -127,30 +162,51 @@ export const PORTFOLIO_PROJECTS: CaseStudyProject[] = [
     galleryImages: ["/images/projects/swiftbox-1.png", "/images/projects/swiftbox-2.png"],
     featuredRow: 1,
     liveUrl: "https://bgp0.github.io/delivery-company-website/",
+    quoteServiceId: "corporate",
     metrics: [
-      { label: { ar: "تتبع الشحنات", en: "Tracking" }, value: "Live" },
-      { label: { ar: "جداول الأسعار", en: "Pricing" }, value: "Included" },
+      { label: { ar: "نوع المشروع", en: "Project Type" }, value: "Demo" },
+      { label: { ar: "تتبع الشحنات", en: "Parcel Tracking" }, value: "Live UI" },
     ],
   },
   {
     slug: "weathernow-dashboard",
-    title: { ar: "لوحة WeatherNow للطقس", en: "WeatherNow Dashboard" },
-    category: { ar: "لوحة تحكم حية", en: "Live Dashboard" },
-    client: { ar: "WeatherNow", en: "WeatherNow" },
+    title: { ar: "لوحة ويذر ناو للطقس", en: "WeatherNow Dashboard" },
+    category: { ar: "نموذج لوحة تحكم", en: "Dashboard Demo" },
+    client: { ar: "نموذج تطبيقي ببيانات مباشرة", en: "Live API Concept Demo" },
     year: "2026",
-    headline: { ar: "حالة الطقس مباشرة وتوقعات 7 أيام", en: "Live Weather, 24h Chart & 7-Day Forecast" },
-    story: {
-      ar: "لوحة تحكم تفاعلية للطقس تتيح البحث عن أي مدينة لعرض الحالة الحالية، رسم بياني لدرجات الحرارة خلال 24 ساعة وتوقعات 7 أيام عبر Open-Meteo API.",
-      en: "An interactive weather dashboard letting you search any city for current conditions, a 24-hour temperature chart, and a 7-day forecast powered by the Open-Meteo API.",
+    isDemo: true,
+    headline: {
+      ar: "حالة الطقس مباشرة مع رسم 24 ساعة وتوقعات 7 أيام",
+      en: "Live weather with 24-hour chart and 7-day forecast",
     },
+    story: {
+      ar: "لوحة تحكم تفاعلية للطقس تتيح لك تبحث عن أي مدينة وتشوف الحالة الحالية، رسم بياني لدرجات الحرارة خلال 24 ساعة، وتوقعات 7 أيام ببيانات مباشرة من Open-Meteo.",
+      en: "An interactive weather dashboard where you can search any city for current conditions, a 24-hour temperature chart, and a 7-day forecast powered by Open-Meteo.",
+    },
+    problem: {
+      ar: "عرض البيانات الحية بشكل مرتب ومفهوم يحتاج واجهة تخفي التعقيد وتخلي المستخدم يقرأ الرقم والمعلومة بنظرة وحدة.",
+      en: "Presenting live API data clearly requires a dashboard that lets users scan key numbers at a glance.",
+    },
+    build: {
+      ar: "ربطنا اللوحة ببيانات طقس مباشرة عبر واجهة برمجية مجانية مع رسم بياني واضح للساعات وتوقعات أسبوعية مرتبة.",
+      en: "We connected the dashboard to the live Open-Meteo API with an hourly chart and clean 7-day forecast cards.",
+    },
+    features: [
+      { ar: "بحث فوري عن أي مدينة حول العالم", en: "Instant city search worldwide" },
+      { ar: "رسم بياني تفاعلي للحرارة خلال 24 ساعة", en: "24-hour temperature chart" },
+      { ar: "توقعات منظمة لمدة 7 أيام قادمة", en: "Structured 7-day weather forecast" },
+      { ar: "قراءة مباشرة عبر Open-Meteo API", en: "Real-time data powered by Open-Meteo API" },
+    ],
+    technologies: ["HTML5", "CSS3", "JavaScript", "Canvas Chart", "Open-Meteo API"],
     tags: [
       { ar: "لوحة تحكم", en: "Dashboard" },
-      { ar: "Open-Meteo API", en: "Open-Meteo API" },
+      { ar: "بيانات مباشرة", en: "Live API" },
     ],
     coverImage: "/images/projects/weathernow-1.png",
     galleryImages: ["/images/projects/weathernow-1.png", "/images/projects/weathernow-2.png"],
     featuredRow: 2,
     liveUrl: "https://bgp0.github.io/weathernow-dashboard/",
+    quoteServiceId: "custom",
     metrics: [
       { label: { ar: "رسم حراري", en: "Hourly Chart" }, value: "24h" },
       { label: { ar: "التوقعات", en: "Forecast" }, value: "7 Days" },
@@ -158,15 +214,34 @@ export const PORTFOLIO_PROJECTS: CaseStudyProject[] = [
   },
   {
     slug: "lumiere-salon",
-    title: { ar: "صالون Lumière ونظام الحجز", en: "Lumière Salon & Admin" },
-    category: { ar: "نظام حجز وإدارة", en: "Booking & Admin" },
-    client: { ar: "Lumière Salon", en: "Lumière Salon" },
+    title: { ar: "صالون لوميير ونظام الحجز", en: "Lumière Salon & Admin" },
+    category: { ar: "نموذج حجز وإدارة", en: "Booking & Admin Demo" },
+    client: { ar: "نموذج تجريبي لصالون تجميل", en: "Concept Demo — Beauty Salon" },
     year: "2026",
-    headline: { ar: "كتالوج خدمات وحجز مواعيد مع لوحة إدارة", en: "Salon Booking With Full Admin Panel" },
-    story: {
-      ar: "موقع ونظام حجز لصالون تجميل يشمل كتالوج الخدمات، ملفات المختصات، حجز المواعيد ولوحة تحكم إدارية كاملة مبنية بـ HTML و CSS و JavaScript.",
-      en: "A beauty salon site and booking system with a services catalogue, stylist profiles, appointment booking, and an admin panel built with HTML, CSS, and vanilla JavaScript.",
+    isDemo: true,
+    headline: {
+      ar: "كتالوج خدمات وحجز مواعيد مع لوحة إدارة كاملة",
+      en: "Service catalogue, booking flow, and admin panel",
     },
+    story: {
+      ar: "نموذج تجريبي لصالون تجميل يضم كتالوج الخدمات، ملفات المختصات، حجز المواعيد، ولوحة تحكم إدارية لإدارة الطلبات والمواعيد.",
+      en: "A fictional beauty salon demo with a services catalogue, stylist profiles, appointment booking, and an admin panel.",
+    },
+    problem: {
+      ar: "إدارة حجوزات الصالون بالرسائل اليدوية تضيع الوقت وتسبب تضارب في المواعيد بين العميلات والمختصات.",
+      en: "Managing salon bookings over manual chat messages wastes time and leads to scheduling conflicts.",
+    },
+    build: {
+      ar: "صممنا واجهة عرض خدمات أنيقة للعميلة ومعها لوحة إدارة منظمة تسهل متابعة المواعيد والحجوزات من مكان واحد.",
+      en: "We paired a clean customer booking storefront with a straightforward admin panel to manage appointments in one place.",
+    },
+    features: [
+      { ar: "كتالوج خدمات منظم مع الأسعار والمدد", en: "Organized services catalogue with pricing" },
+      { ar: "ملفات المختصات لاختيار الخدمة المناسبة", en: "Stylist profiles for easy booking choices" },
+      { ar: "نظام حجز مواعيد سهل للعميلات", en: "Guided customer appointment booking flow" },
+      { ar: "لوحة تحكم إدارية لمتابعة وتنظيم الحجوزات", en: "Built-in admin panel for managing bookings" },
+    ],
+    technologies: ["HTML5", "CSS3", "JavaScript", "Admin UI"],
     tags: [
       { ar: "حجز صالون", en: "Salon Booking" },
       { ar: "لوحة إدارة", en: "Admin Panel" },
@@ -175,6 +250,7 @@ export const PORTFOLIO_PROJECTS: CaseStudyProject[] = [
     galleryImages: ["/images/projects/lumiere-1.png", "/images/projects/lumiere-2.png"],
     featuredRow: 2,
     liveUrl: "https://bgp0.github.io/salon-booking-admin/",
+    quoteServiceId: "clinic",
     metrics: [
       { label: { ar: "لوحة الإدارة", en: "Admin Panel" }, value: "Included" },
       { label: { ar: "ملفات المختصات", en: "Stylists" }, value: "Yes" },
@@ -185,54 +261,58 @@ export const PORTFOLIO_PROJECTS: CaseStudyProject[] = [
 export const SERVICE_ROWS: ServiceRowItem[] = [
   {
     number: "01",
+    serviceId: "ecommerce",
     title: { ar: "المواقع والمتاجر الإلكترونية", en: "Websites & E-Commerce" },
     description: {
-      ar: "نصمم ونطوّر مواقع الشركات التعريفية والمتاجر الإلكترونية الكاملة مع ربط بوابات الدفع وشركات الشحن بسرعة وأمان.",
-      en: "High-speed corporate websites and complete online stores integrated with payment gateways and shipping carriers.",
+      ar: "نصمم ونبني لك موقع شركة تعريفي أو متجر إلكتروني كامل مربوط بالدفع والشحن ويفتح بسرعة على الجوال.",
+      en: "Fast corporate websites and complete online stores integrated with payments and shipping.",
     },
     deliverables: [
       { ar: "مواقع الشركات التعريفية", en: "Corporate Websites" },
-      { ar: "المتاجر الإلكترونية المتكاملة", en: "Full E-Commerce Stores" },
+      { ar: "المتاجر الإلكترونية الكاملة", en: "Full E-Commerce Stores" },
       { ar: "ربط الدفع الإلكتروني والشحن", en: "Payments & Shipping Sync" },
     ],
   },
   {
     number: "02",
-    title: { ar: "حجز العيادات ومنيو المطاعم", en: "Clinics Booking & QR Menus" },
+    serviceId: "clinic",
+    title: { ar: "حجز العيادات ومنيو المطاعم", en: "Clinic Booking & QR Menus" },
     description: {
-      ar: "حلول عملية للقطاعات الخدمية: تنظيم مواعيد المرضى والأطباء، وقوائم الطعام الرقمية السريعة عبر رمز QR.",
-      en: "Practical digital systems for clinics and hospitality—appointment scheduling and instant QR menus.",
+      ar: "حلول عملية للعيادات والمطاعم والصالونات: تنظيم مواعيد العملاء بسهولة، ومنيو رقمي يفتح فورًا برمز QR.",
+      en: "Practical systems for clinics, salons, and restaurants — smooth booking and instant QR menus.",
     },
     deliverables: [
-      { ar: "نظام حجز مواعيد العيادات", en: "Clinic Appointment System" },
-      { ar: "منيو المطاعم الرقمي QR", en: "Restaurant QR Menu" },
-      { ar: "تنبيهات وتأكيدات تلقائية", en: "Automated Reminders" },
+      { ar: "نظام حجز المواعيد للعيادات والصالونات", en: "Appointment Booking System" },
+      { ar: "منيو المطاعم الرقمي برمز QR", en: "Restaurant QR Menu" },
+      { ar: "تنبيهات وتأكيدات للعميل", en: "Automated Client Confirmations" },
     ],
   },
   {
     number: "03",
-    title: { ar: "الأنظمة المخصصة ولوحات التحكم", en: "Custom Systems & Dashboards" },
+    serviceId: "custom",
+    title: { ar: "الأنظمة الخاصة ولوحات التحكم", en: "Custom Systems & Dashboards" },
     description: {
-      ar: "نبرمج أنظمة إدارة العملاء CRM ولوحات التحكم التشغيلية المصممة خصيصاً حسب طريقة عمل شركتك واحتياجات فريقك.",
-      en: "Tailored internal tools, client CRM pipelines, and executive dashboards engineered around your workflow.",
+      ar: "نبني لك أنظمة إدارة عملاء ولوحات متابعة على مقاس شغلك وتجمع بياناتك اليومية في شاشة وحدة واضحة.",
+      en: "Tailored internal tools, client CRMs, and live dashboards built around your team's workflow.",
     },
     deliverables: [
-      { ar: "لوحة إدارة العملاء CRM", en: "Unified Client CRM" },
-      { ar: "لوحات تحكم ورسوم بيانات", en: "Analytics Dashboards" },
-      { ar: "برمجة أنظمة وربط API", en: "Custom Software & APIs" },
+      { ar: "لوحة إدارة العملاء والمبيعات", en: "Unified Client CRM" },
+      { ar: "لوحات متابعة ورسوم بيانات واضحة", en: "Analytics Dashboards" },
+      { ar: "ربط الخدمات والأنظمة الخارجية", en: "Custom Integrations & APIs" },
     ],
   },
   {
     number: "04",
+    serviceId: "branding",
     title: { ar: "الهوية البصرية والصيانة والدعم", en: "Brand Identity & Ongoing Care" },
     description: {
-      ar: "تصميم الشعار والألوان والخطوط ودليل الاستخدام، مع متابعة استقرار الموقع والنسخ الاحتياطي والتحديثات الأمنية بعد الإطلاق.",
-      en: "Logos, color tokens, typography, and brand guidelines—backed by 24/7 uptime monitoring and backups.",
+      ar: "نسويلك الشعار والألوان والخطوط بشكل متناسق، ونكمل معك بالنسخ الاحتياطي والتحديثات والدعم بعد الإطلاق.",
+      en: "Logo, colors, typography, and guidelines — backed by backups, updates, and ongoing support.",
     },
     deliverables: [
       { ar: "الشعار ودليل الهوية البصرية", en: "Logo & Brand Guidelines" },
-      { ar: "دعم اللغتين والوضعين الداكن والفاتح", en: "Bilingual & Dark/Light UI" },
-      { ar: "الصيانة والدعم الفني 24/7", en: "24/7 Maintenance & Backups" },
+      { ar: "واجهة عربية وإنجليزية بالوضعين الفاتح والداكن", en: "Bilingual Light & Dark UI" },
+      { ar: "متابعة وصيانة ونسخ احتياطي", en: "Maintenance & Backups" },
     ],
   },
 ];
@@ -243,7 +323,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     title: { ar: "نسمع فكرتك", en: "We hear your idea" },
     bullets: [
       { ar: "نفهم شغلك ووش تحتاج بالضبط", en: "We learn what your business needs" },
-      { ar: "نرسل لك خطة وسعر مكتوبين قبل البدء", en: "Written plan and price before starting" },
+      { ar: "نرسل لك خطة وسعر مكتوبين قبل ما نبدأ", en: "Written plan and price before starting" },
     ],
     glowColor: "rgba(34, 197, 94, 0.16)",
   },
@@ -270,7 +350,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     number: "04",
     title: { ar: "نشبك الدفع والتواصل", en: "We connect tools" },
     bullets: [
-      { ar: "واتساب والنماذج جاهزة توصلك الطلبات", en: "WhatsApp and forms send leads straight to you" },
+      { ar: "الإيميل والنماذج جاهزة توصلك الطلبات", en: "Email and forms send leads straight to you" },
       { ar: "الدفع والشحن أو الحجز حسب شغلك", en: "Payments, shipping, or booking if you need them" },
     ],
     glowColor: "rgba(168, 85, 247, 0.14)",
@@ -301,8 +381,8 @@ export const WHY_ITEMS: WhyItem[] = [
     number: "01",
     title: { ar: "تواصل مباشر بدون وسطاء", en: "Direct chat with the team" },
     description: {
-      ar: "تكلم نفس الناس اللي يبنون موقعك على واتساب أو الإيميل، من أول رسالة لين الإطلاق.",
-      en: "Message the same people building your site on WhatsApp or email from day one to launch.",
+      ar: "تكلم نفس الناس اللي يبنون موقعك بالإيميل أو نموذج الطلب، من أول رسالة لين الإطلاق.",
+      en: "Speak directly with the people building your site via email or the request form from day one to launch.",
     },
   },
   {

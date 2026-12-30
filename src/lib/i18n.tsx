@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 import { TRANSLATIONS, type TranslationDict } from "./translations";
 
 export type Locale = "ar" | "en";
@@ -15,23 +15,38 @@ interface LanguageContextValue {
 }
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
+const listeners = new Set<() => void>();
+
+function subscribe(callback: () => void) {
+  listeners.add(callback);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === "xlcodex-locale") callback();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(callback);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function getSnapshot(): Locale {
+  const saved = window.localStorage.getItem("xlcodex-locale");
+  return saved === "en" ? "en" : "ar";
+}
+
+function getServerSnapshot(): Locale {
+  return "ar";
+}
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("ar");
+  const locale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const setLocale = (next: Locale) => {
-    setLocaleState(next);
     if (typeof window !== "undefined") {
-      localStorage.setItem("xlcodex-locale", next);
+      window.localStorage.setItem("xlcodex-locale", next);
+      listeners.forEach((cb) => cb());
     }
   };
-
-  useEffect(() => {
-    const saved = localStorage.getItem("xlcodex-locale");
-    if (saved === "ar" || saved === "en") {
-      setLocaleState(saved);
-    }
-  }, []);
 
   useEffect(() => {
     const dir = locale === "ar" ? "rtl" : "ltr";
@@ -42,9 +57,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   const dir = locale === "ar" ? "rtl" : "ltr";
   const dict = TRANSLATIONS[locale];
-
   const toggleLocale = () => setLocale(locale === "ar" ? "en" : "ar");
-
   const t = <T,>(ar: T, en: T): T => (locale === "ar" ? ar : en);
 
   return (

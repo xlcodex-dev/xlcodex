@@ -19,16 +19,16 @@ export function FloatingCta() {
   return (
     <Link
       href="/quote/request"
-      aria-label={t("تحتاج إلى مساعدة؟", "Need help?")}
+      aria-label={t("اطلب عرض سعر", "Request a quote")}
       className={cn(
-        "fixed bottom-[22px] end-[22px] z-50 inline-flex h-[58px] items-center gap-[10px] rounded-full bg-[var(--ink)] py-[7px] pe-5 ps-2 text-[15px] font-bold text-white shadow-[0_18px_40px_-16px_rgba(11,11,9,0.65)] transition-all duration-[380ms] ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-[3px] hover:scale-[1.02] hover:shadow-[0_24px_46px_-16px_rgba(0,188,109,0.45)] dark:bg-[#1a221e] dark:border dark:border-[var(--line-2)]",
+        "fixed bottom-4 end-4 z-50 inline-flex h-[52px] items-center gap-2.5 rounded-full bg-[#0b0b09] py-1.5 pe-4 ps-1.5 text-[14.5px] font-bold text-white shadow-[0_18px_40px_-16px_rgba(11,11,9,0.65)] transition-[transform,opacity] duration-300 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-[2px] dark:border dark:border-[var(--line-2)] dark:bg-[#1a221e] sm:bottom-[22px] sm:end-[22px] sm:h-[58px] sm:pe-5 sm:ps-2 sm:text-[15px]",
         !visible && "pointer-events-none translate-y-4 opacity-0"
       )}
     >
-      <span className="relative grid size-[42px] shrink-0 place-items-center rounded-full bg-[#1b221e]">
+      <span className="relative grid size-[38px] shrink-0 place-items-center rounded-full bg-[#1b221e] sm:size-[42px]">
         <img src="/logos/xlcodex-monogram-light.svg" alt="" className="size-full rounded-full object-cover" />
       </span>
-      <span>{t("تحتاج إلى مساعدة؟", "Need help?")}</span>
+      <span>{t("اطلب عرض سعر", "Request a quote")}</span>
     </Link>
   );
 }
