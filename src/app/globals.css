@@ -1,26 +1,481 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:is(.dark *));
+
+/* qatar Font (matches reference site) */
+@font-face {
+  font-family: "qatar";
+  src: url("/fonts/qatar/qatar-book.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "qatar";
+  src: url("/fonts/qatar/qatar-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "qatar";
+  src: url("/fonts/qatar/qatar-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "qatar";
+  src: url("/fonts/qatar/qatar-heavy.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "qatar Fallback";
+  src: local("Arial");
+  ascent-override: 96.33%;
+  descent-override: 48.16%;
+  line-gap-override: 0%;
+  size-adjust: 103.81%;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: qatar, "qatar Fallback", "Segoe UI", Tahoma, Arial, sans-serif, "Segoe UI", Tahoma, sans-serif;
+  --font-heading: qatar, "qatar Fallback", "Segoe UI", Tahoma, Arial, sans-serif, "Segoe UI", Tahoma, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Light Mode: Warm Swiss Alabaster (byalam.studio feel) + xlcodex Emerald */
+:root {
+  --font-ar: qatar, "qatar Fallback", "Segoe UI", Tahoma, Arial, sans-serif, "Segoe UI", Tahoma, sans-serif;
+  --font-ar-display: qatar, "qatar Fallback", "Segoe UI", Tahoma, Arial, sans-serif, "Segoe UI", Tahoma, sans-serif;
+  --radius: 0.5rem;
+  --background: #f6f3ee;
+  --foreground: #0b0b09;
+  --card: #ffffff;
+  --card-foreground: #1C1917;
+  --popover: #FFFFFF;
+  --popover-foreground: #1C1917;
+  --primary: #00bc6d;
+  --primary-foreground: #0b0b09;
+  --secondary: #E8E6DF;
+  --secondary-foreground: #1C1917;
+  --muted: #F5F3ED;
+  --muted-foreground: rgba(28, 25, 23, 0.68);
+  --accent: #E8F8EE;
+  --accent-foreground: #15803D;
+  --destructive: #DC2626;
+  --border: #e3ddd3;
+  --input: #E7E5DF;
+  --ring: #16A34A;
+  --ink-70: rgba(28, 25, 23, 0.7);
+  --ink-40: rgba(28, 25, 23, 0.42);
+  --ink-20: rgba(28, 25, 23, 0.18);
+  --xl-accent: #22C55E;
+  --xl-accent-text: #0a6b45;
+}
+
+/* Dark Mode: xlcodex Obsidian Charcoal Studio */
+.dark-disabled {
+  --background: #08090C;
+  --foreground: #F2F5F8;
+  --card: #13171F;
+  --card-foreground: #F2F5F8;
+  --popover: #13171F;
+  --popover-foreground: #F2F5F8;
+  --primary: #22C55E;
+  --primary-foreground: #08090C;
+  --secondary: #1A202B;
+  --secondary-foreground: #F2F5F8;
+  --muted: #1A202B;
+  --muted-foreground: #8E99A8;
+  --accent: #1A202B;
+  --accent-foreground: #4ADE80;
+  --destructive: #F87171;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: #22C55E;
+  --ink-70: rgba(242, 245, 248, 0.72);
+  --ink-40: rgba(242, 245, 248, 0.44);
+  --ink-20: rgba(242, 245, 248, 0.18);
+  --xl-accent: #4ADE80;
+  --xl-accent-text: #4ADE80;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/25 selection:text-foreground;
+    font-family: qatar, "qatar Fallback", "Segoe UI", Tahoma, Arial, sans-serif, "Segoe UI", Tahoma, sans-serif;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.container-w {
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(1.25rem, 3.5vw, 3rem);
 }
+
+/* byalam.studio Oversized Editorial Display Motto */
+.display-motto {
+  font-size: clamp(2.5rem, 8.8vw, 7.8rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-feature-settings: "swsh" 1, "calt" 1, "liga" 1, "dlig" 1;
+}
+
+html[dir="rtl"] .display-motto {
+  font-size: clamp(2.15rem, 7.2vw, 6.8rem);
+  line-height: 1.12;
+}
+
+/* =========================================================
+   byalam.studio Signature Animations (adapted to xlcodex)
+   ========================================================= */
+
+@keyframes flameFlicker {
+  0% {
+    transform: scale(0.96) rotate(-3deg);
+    filter: drop-shadow(0 0 10px rgba(34, 197, 94, 0.65));
+  }
+
+  50% {
+    transform: scale(1.06) rotate(4deg);
+    filter: drop-shadow(0 0 16px rgba(74, 222, 128, 0.85));
+  }
+
+  100% {
+    transform: scale(0.93) rotate(-2deg);
+    filter: drop-shadow(0 0 11px rgba(34, 197, 94, 0.7));
+  }
+}
+
+.flame-spark {
+  display: inline-flex;
+  animation: flameFlicker 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes floatFlag {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    filter: drop-shadow(0 12px 24px rgba(34, 197, 94, 0.25));
+  }
+
+  100% {
+    transform: translateY(-9px) rotate(2.5deg);
+    filter: drop-shadow(0 18px 28px rgba(74, 222, 128, 0.42));
+  }
+}
+
+.hero-float-mark {
+  display: inline-flex;
+  animation: floatFlag 4s ease-in-out infinite alternate;
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  100% {
+    transform: translate(-50%, 0);
+  }
+}
+
+.clients-marquee-container {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.client-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 72px;
+  animation: marqueeScroll 65s linear infinite;
+}
+
+@media (max-width: 768px) {
+  .client-marquee-track {
+    gap: 40px;
+    animation-duration: 45s;
+  }
+}
+
+.client-marquee-wrap:hover .client-marquee-track {
+  animation-play-state: paused;
+}
+
+/* Exact byalam.studio Portfolio Grid Proportions */
+.motto-works-hero-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 900px) {
+  .motto-works-hero-row {
+    grid-template-columns: 3fr 1.15fr;
+  }
+}
+
+.motto-work--big .motto-work-media {
+  height: clamp(320px, 65vh, 760px);
+}
+
+@media (min-width: 900px) {
+  .motto-work--big .motto-work-media {
+    height: clamp(480px, 80vh, 920px);
+  }
+}
+
+.motto-work--small .motto-work-media {
+  aspect-ratio: 4 / 5;
+}
+
+.motto-works-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .motto-works-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .motto-works-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.motto-works-grid .motto-work-media {
+  aspect-ratio: 4 / 3;
+}
+
+.motto-work-services span {
+  border-radius: 0;
+  padding: 4px 10px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  color: var(--ink-70);
+  transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.motto-work:hover .motto-work-services span {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.28);
+  color: var(--xl-accent-text);
+}
+
+/* Service Inquire Link (byalam.studio .service-card-inquire-link) */
+.service-card-inquire-link {
+  text-decoration: underline;
+  text-underline-offset: 8px;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    text-underline-offset 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-card-inquire-link:hover {
+  color: var(--xl-accent-text);
+  text-underline-offset: 12px;
+  transform: translateX(-4px);
+}
+
+[dir="ltr"] .service-card-inquire-link:hover {
+  transform: translateX(4px);
+}
+
+/* Sticky Stacking Service Card */
+.service-stack-card {
+  position: sticky;
+  top: 0;
+  min-height: 86vh;
+  background-color: var(--background);
+}
+
+.service-card-inner {
+  will-change: transform, opacity, filter;
+  transform-origin: top center;
+}
+
+/* Process Cursor-Following Glow Orb */
+.treehaus-step-card {
+  background: #0a0a0a;
+  transition: background 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.treehaus-step-card:hover {
+  background: #1a1815;
+}
+
+.step-orb {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.45;
+  bottom: -60px;
+  left: -60px;
+  pointer-events: none;
+  transition: transform 0.14s ease-out, opacity 0.3s, filter 0.3s;
+}
+
+.treehaus-step-card:hover .step-orb {
+  opacity: 0.85;
+  filter: blur(38px);
+}
+
+/* Why Choose Us Ambient Glow */
+.why-us-glow-ambient {
+  position: absolute;
+  top: -15%;
+  right: -10%;
+  width: clamp(380px, 50vw, 750px);
+  height: clamp(380px, 50vw, 750px);
+  filter: blur(80px);
+  pointer-events: none;
+  background: radial-gradient(circle at 75% 25%,
+      rgba(34, 197, 94, 0.32) 0%,
+      rgba(74, 222, 128, 0.18) 35%,
+      rgba(16, 185, 129, 0.08) 60%,
+      transparent 80%);
+}
+
+/* Section titles (byalam.studio .h1 scale) */
+.sec-title {
+  font-size: clamp(2.6rem, 6.2vw, 4.8rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.sec-sub {
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.7;
+  max-width: 30ch;
+  color: var(--ink-70);
+}
+
+.service-title {
+  font-size: clamp(2.6rem, 7vw, 6.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Footer Top Fade into Mesh */
+.fire-fade-top {
+  background: linear-gradient(to bottom,
+      var(--card) 0%,
+      var(--card) 15%,
+      transparent 100%);
+}
+
+/* Animated Emerald Mesh Footer (byalam.studio .sec-fire-footer equivalent) */
+@keyframes fireMeshAnim {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulseMesh {
+  0% {
+    transform: scale(1) translate(0, 0);
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: scale(1.16) translate(3%, -4%);
+    opacity: 0.85;
+  }
+}
+
+.sec-emerald-footer {
+  background: linear-gradient(125deg,
+      #064e3b,
+      #15803d,
+      #16a34a,
+      #0d9488,
+      #059669,
+      #065f46);
+  background-size: 350% 350%;
+  animation: fireMeshAnim 10s ease-in-out infinite alternate;
+}
+
+.emerald-mesh-overlay {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(74, 222, 128, 0.45), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.5), transparent 50%);
+  mix-blend-mode: overlay;
+  animation: pulseMesh 6s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .flame-spark,
+  .hero-float-mark,
+  .client-marquee-track,
+  .sec-emerald-footer,
+  .emerald-mesh-overlay {
+    animation: none !important;
+  }
+}
+
+@import "./lx.css";
