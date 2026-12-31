@@ -131,6 +131,8 @@ export interface TranslationDict {
     back: string;
     next: string;
     submit: string;
+    submitting: string;
+    submitError: string;
   };
 }
 
@@ -310,6 +312,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       back: "اللي قبل",
       next: "التالي",
       submit: "أرسل الطلب",
+      submitting: "جاري الإرسال...",
+      submitError: "حصلت مشكلة أثناء إرسال الطلب. حاول مرة تانية أو تواصل معنا مباشرة.",
     },
   },
   en: {
@@ -487,6 +491,8 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       back: "Back",
       next: "Next",
       submit: "Submit Request",
+      submitting: "Sending...",
+      submitError: "Something went wrong while sending your request. Please try again.",
     },
   },
 };
