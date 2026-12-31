@@ -103,13 +103,45 @@ function QuoteRequestForm() {
               </div>
               <h2 className="text-2xl font-black text-[var(--ink)]">{q.successTitle}</h2>
               <p className="text-sm leading-relaxed text-[var(--ink-2)]">{q.successDesc}</p>
-              <Button
-                nativeButton={false}
-                render={<Link href="/" />}
-                className="mt-2 min-h-[48px] rounded-full bg-[var(--emerald)] px-6 text-sm font-bold text-[#062115] hover:bg-[var(--emerald)]/90"
-              >
-                {q.backToHome}
-              </Button>
+              <div className="mt-2 w-full rounded-2xl border border-[var(--emerald)]/30 bg-[var(--mint-soft)] p-5">
+                <h3 className="text-base font-bold text-[var(--ink)] dark:text-[#f1f4f2]">
+                  {dict.booking.quotePromptTitle}
+                </h3>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--ink-2)]">
+                  {dict.booking.quotePromptDesc}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <Button
+                    nativeButton={false}
+                    render={
+                      <Link
+                        href={(() => {
+                          const params = new URLSearchParams();
+                          if (contactName.trim()) params.set("name", contactName.trim());
+                          if (contactEmail.trim() && contactEmail.includes("@")) {
+                            params.set("email", contactEmail.trim());
+                          }
+                          if (offering.trim()) params.set("notes", offering.trim());
+                          const qs = params.toString();
+                          return qs ? `/book?${qs}` : "/book";
+                        })()}
+                      />
+                    }
+                    className="min-h-[48px] rounded-full bg-[var(--emerald)] px-6 text-sm font-bold text-[#062115] hover:bg-[var(--emerald)]/90"
+                  >
+                    {dict.booking.quotePromptYes}
+                    <ArrowNext className="size-4" aria-hidden="true" />
+                  </Button>
+                  <Button
+                    nativeButton={false}
+                    variant="outline"
+                    render={<Link href="/" />}
+                    className="min-h-[48px] rounded-full border-[var(--line-2)] bg-white px-6 text-sm font-semibold text-[var(--ink)] dark:bg-[#0f1411] dark:text-[#f1f4f2]"
+                  >
+                    {dict.booking.quotePromptNo}
+                  </Button>
+                </div>
+              </div>
             </CardContent>
           ) : (
             <form

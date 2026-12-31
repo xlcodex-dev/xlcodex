@@ -134,6 +134,46 @@ export interface TranslationDict {
     submitting: string;
     submitError: string;
   };
+  booking: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    durationLabel: (minutes: number) => string;
+    timezoneLabel: string;
+    stepDate: string;
+    stepTime: string;
+    stepDetails: string;
+    loadingDates: string;
+    loadingSlots: string;
+    noDates: string;
+    noSlots: string;
+    notConfiguredTitle: string;
+    notConfiguredDesc: string;
+    errorLoad: string;
+    retry: string;
+    selectDatePrompt: string;
+    nameLabel: string;
+    namePlaceholder: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    phoneLabel: string;
+    phonePlaceholder: string;
+    notesLabel: string;
+    notesPlaceholder: string;
+    submit: string;
+    submitting: string;
+    submitError: string;
+    successTitle: string;
+    successDesc: string;
+    selectedSummary: string;
+    bookAnother: string;
+    backToHome: string;
+    quoteCta: string;
+    quotePromptTitle: string;
+    quotePromptDesc: string;
+    quotePromptYes: string;
+    quotePromptNo: string;
+  };
 }
 
 export const TRANSLATIONS: Record<Locale, TranslationDict> = {
@@ -315,6 +355,49 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       submitting: "جاري الإرسال...",
       submitError: "حصلت مشكلة أثناء إرسال الطلب. حاول مرة تانية أو تواصل معنا مباشرة.",
     },
+    booking: {
+      badge: "مكالمة استشارية مجانية",
+      title: "احجز موعدك",
+      subtitle: "اختر اليوم والوقت المناسبين لك، وهنأكد الموعد على إيميلك فوراً.",
+      durationLabel: (minutes) => `${minutes} دقيقة`,
+      timezoneLabel: "التوقيت",
+      stepDate: "1. اختر اليوم",
+      stepTime: "2. اختر الوقت",
+      stepDetails: "3. بياناتك",
+      loadingDates: "جاري تحميل الأيام المتاحة...",
+      loadingSlots: "جاري تحميل الأوقات المتاحة...",
+      noDates: "لا توجد أيام متاحة حالياً. حاول لاحقاً أو تواصل معنا مباشرة.",
+      noSlots: "كل مواعيد اليوم محجوزة. جرّب يوماً آخر.",
+      notConfiguredTitle: "الحجز المباشر قيد التفعيل",
+      notConfiguredDesc:
+        "اربط بيانات Google Calendar في متغيرات البيئة لتفعيل عرض المواعيد الفاضية والحجز المباشر.",
+      errorLoad: "حصلت مشكلة أثناء تحميل المواعيد.",
+      retry: "إعادة المحاولة",
+      selectDatePrompt: "اختر يوماً أولاً لعرض الأوقات المتاحة.",
+      nameLabel: "الاسم الكامل",
+      namePlaceholder: "اكتب اسمك",
+      emailLabel: "البريد الإلكتروني",
+      emailPlaceholder: "name@company.com",
+      phoneLabel: "رقم الجوال / واتساب (اختياري)",
+      phonePlaceholder: "+20 10 0000 0000",
+      notesLabel: "نبذة عن مشروعك (اختياري)",
+      notesPlaceholder: "احكي لنا باختصار تحب نتكلم في إيه...",
+      submit: "تأكيد الحجز",
+      submitting: "جاري تأكيد الحجز...",
+      submitError: "تعذر تأكيد الحجز حالياً. حاول مرة تانية أو اختر وقتاً آخر.",
+      successTitle: "تم تأكيد موعدك",
+      successDesc:
+        "أرسلنا لك إيميل تأكيد بالتفاصيل ومعاه ملف تقويم (.ics) لإضافة الموعد بضغطة واحدة.",
+      selectedSummary: "الموعد المختار",
+      bookAnother: "احجز موعداً آخر",
+      backToHome: "ارجع للرئيسية",
+      quoteCta: "أو احجز موعد مكالمة",
+      quotePromptTitle: "تحب تحجز موعد مكالمة دلوقتي؟",
+      quotePromptDesc:
+        "نقدر نناقش تفاصيل مشروعك في مكالمة سريعة ونجهزلك الخطة والتكلفة بشكل أوضح.",
+      quotePromptYes: "أيوه، احجز موعد",
+      quotePromptNo: "لا، ارجع للرئيسية",
+    },
   },
   en: {
     meta: {
@@ -493,6 +576,49 @@ export const TRANSLATIONS: Record<Locale, TranslationDict> = {
       submit: "Submit Request",
       submitting: "Sending...",
       submitError: "Something went wrong while sending your request. Please try again.",
+    },
+    booking: {
+      badge: "Free Consultation",
+      title: "Book a Call",
+      subtitle: "Pick a day and time that works for you and get an instant confirmation email.",
+      durationLabel: (minutes) => `${minutes} min`,
+      timezoneLabel: "Time zone",
+      stepDate: "1. Choose a day",
+      stepTime: "2. Choose a time",
+      stepDetails: "3. Your details",
+      loadingDates: "Loading available days...",
+      loadingSlots: "Loading available times...",
+      noDates: "No days are available right now. Please check back later.",
+      noSlots: "No times left on this day. Please pick another day.",
+      notConfiguredTitle: "Online booking is almost ready",
+      notConfiguredDesc:
+        "Connect your Google Calendar credentials in the environment variables to enable live slot availability and booking.",
+      errorLoad: "Could not load available slots.",
+      retry: "Try again",
+      selectDatePrompt: "Select a day first to view available times.",
+      nameLabel: "Full name",
+      namePlaceholder: "Your name",
+      emailLabel: "Email address",
+      emailPlaceholder: "name@company.com",
+      phoneLabel: "Phone / WhatsApp (optional)",
+      phonePlaceholder: "+20 10 0000 0000",
+      notesLabel: "Project notes (optional)",
+      notesPlaceholder: "Tell us briefly what you'd like to discuss...",
+      submit: "Confirm booking",
+      submitting: "Confirming...",
+      submitError: "Could not confirm your booking. Please try again or choose another slot.",
+      successTitle: "Your call is confirmed",
+      successDesc:
+        "We sent a confirmation email with the details and a calendar invite (.ics) you can add in one click.",
+      selectedSummary: "Selected time",
+      bookAnother: "Book another call",
+      backToHome: "Back to Home",
+      quoteCta: "Or book a call",
+      quotePromptTitle: "Would you like to book a call now?",
+      quotePromptDesc:
+        "We can walk through your project in a quick call and clarify the roadmap and estimate.",
+      quotePromptYes: "Yes, book a call",
+      quotePromptNo: "No, back to home",
     },
   },
 };
