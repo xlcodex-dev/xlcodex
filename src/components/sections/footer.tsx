@@ -54,8 +54,8 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" className="group flex min-h-[44px] items-center gap-[10px]">
-              <span className="relative grid size-10 shrink-0 place-items-center rounded-[12px] bg-[var(--ink)] shadow-[0_0_0_2px_var(--mint)] transition-transform duration-300 group-hover:scale-[1.06] group-hover:-rotate-[3deg]">
-                <img src="/logos/xlcodex-monogram-light.svg" alt="" className="size-full rounded-[12px] object-cover" />
+              <span className="relative grid size-10 shrink-0 place-items-center rounded-[12px] transition-transform duration-300 group-hover:scale-[1.06] group-hover:-rotate-[3deg]">
+                <img src="/logos/xlcodex-monogram-dark.svg" alt="" className="size-full rounded-[12px] object-cover" />
               </span>
               <span>
                 <b className="block text-[15px] font-extrabold leading-[1.2] text-[var(--ink)]">xlcodex</b>

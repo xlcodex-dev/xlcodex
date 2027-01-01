@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   description:
     "استوديو يصمم ويطوّر المواقع السريعة والمتاجر الإلكترونية والأنظمة المخصصة للشركات والقطاعات الخدمية.",
   icons: {
-    icon: "/logos/xlcodex-monogram-light.svg",
+    icon: "/logos/xlcodex-monogram-dark.svg",
   },
 };
 
