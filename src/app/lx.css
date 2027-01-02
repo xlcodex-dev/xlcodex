@@ -382,3 +382,43 @@ section[id] { scroll-margin-top: 96px; }
 }
 .lx-btn--light { transition: transform .38s var(--ease), box-shadow .38s var(--ease), background-color .25s var(--ease), color .25s var(--ease); }
 .lx-btn--light:hover { background-color: var(--paper-2); }
+
+/* Motion system (motion-design skill): Corporate personality.
+   One signature easing (--ease), three durations (quick 150ms, standard 350ms, slow 600ms),
+   one entrance pattern (rise 16px + fade), stagger 50-80ms, total stagger under 500ms. */
+@keyframes lx-item-in {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Hero: lead with the headline, supporting elements follow in reading order.
+   "backwards" fill keeps hover transforms working after the entrance ends. */
+.lx-hero .lx-shell > * { animation: lx-item-in .6s var(--ease) backwards; }
+.lx-hero .lx-shell > :nth-child(1) { animation-delay: 0ms; }
+.lx-hero .lx-shell > :nth-child(2) { animation-delay: 80ms; }
+.lx-hero .lx-shell > :nth-child(3) { animation-delay: 160ms; }
+.lx-hero .lx-shell > :nth-child(4) { animation-delay: 240ms; }
+.lx-hero .lx-shell > :nth-child(5) { animation-delay: 300ms; }
+.lx-hero .lx-shell > :nth-child(6) { animation-delay: 360ms; }
+
+/* Groups inside a revealed section enter one after another (60ms apart). */
+.lx-reveal.in .lx-stats > *,
+.lx-reveal.in .lx-feats > *,
+.lx-faq.in > .lx-q { animation: lx-item-in .5s var(--ease) backwards; }
+.lx-reveal.in .lx-stats > :nth-child(2),
+.lx-reveal.in .lx-feats > :nth-child(2),
+.lx-faq.in > .lx-q:nth-child(2) { animation-delay: 60ms; }
+.lx-reveal.in .lx-feats > :nth-child(3),
+.lx-faq.in > .lx-q:nth-child(3) { animation-delay: 120ms; }
+.lx-faq.in > .lx-q:nth-child(4) { animation-delay: 180ms; }
+.lx-faq.in > .lx-q:nth-child(5) { animation-delay: 240ms; }
+.lx-faq.in > .lx-q:nth-child(6) { animation-delay: 300ms; }
+.lx-faq.in > .lx-q:nth-child(7) { animation-delay: 360ms; }
+
+/* Press feedback: under 150ms, scale .97 */
+.lx-btn:active, .lx-tab:active, .lx-vtab:active, .lx-chip:active, .lx-cbtn:active { transform: scale(.97); transition-duration: .12s; }
+.lx-q > button:active { transform: scale(.99); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lx-hero .lx-shell > *, .lx-reveal.in .lx-stats > *, .lx-reveal.in .lx-feats > *, .lx-faq.in > .lx-q { animation: none !important; }
+}
