@@ -233,7 +233,7 @@ export function Navbar() {
                   className="flex min-h-[46px] items-center justify-center gap-2 rounded-[14px] border border-[var(--line)] px-4 text-sm font-bold text-[var(--ink)]"
                 >
                   <img src="/logos/tools/whatsapp.svg" alt="" width={18} height={18} />
-                  <span>{t("كلمنا على واتساب", "WhatsApp")}</span>
+                  <span>{t("تواصل معنا عبر واتساب", "WhatsApp")}</span>
                 </a>
               )}
               <Link

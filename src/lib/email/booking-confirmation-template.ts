@@ -161,8 +161,8 @@ export function buildClientBookingEmail(data: BookingEmailData): {
         `المدة: ${data.durationMinutes} دقيقة`,
         data.meetingLink ? `رابط الاجتماع: ${data.meetingLink}` : "",
         "",
-        "أرفقنا ملف تقويم (.ics) لإضافة الموعد لتقويمك بضغطة واحدة.",
-        "لو حابب تغيّر الموعد، رد على الإيميل ده.",
+        "أرفقنا ملف تقويم (.ics) لإضافة الموعد إلى تقويمك بضغطة واحدة.",
+        "إن أردت تغيير الموعد، فيُرجى الرد على هذا البريد.",
       ]
         .filter(Boolean)
         .join("\n")
@@ -214,7 +214,7 @@ export function buildClientBookingEmail(data: BookingEmailData): {
           <p style="margin:0;font-size:13px;color:#5D7065;">
             ${
               isAr
-                ? "أرفقنا ملف تقويم (.ics) لإضافة الموعد لتقويمك بسهولة. لو حابب تعدّل الموعد، رد على الإيميل ده."
+                ? "أرفقنا ملف تقويم (.ics) لإضافة الموعد إلى تقويمك بسهولة. إن أردت تعديل الموعد، فيُرجى الرد على هذا البريد."
                 : "We attached a calendar file (.ics) so you can save it easily. Reply to this email if you need to reschedule."
             }
           </p>

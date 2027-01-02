@@ -66,12 +66,12 @@ export function Footer() {
             </Link>
             <p className="mt-4 max-w-[36ch] text-[15px] text-[var(--ink-2)]">
               {t(
-                "نصمم ونبني مواقع سريعة ومتاجر وأنظمة على مقاس شغلك بكود نظيف، ونشرح لك كل خطوة بوضوح.",
+                "نصمم ونبني مواقع سريعة ومتاجر وأنظمة على مقاس عملك بكود نظيف، ونشرح لك كل خطوة بوضوح.",
                 "We design and build fast websites, stores, and custom systems, and explain every step clearly."
               )}
             </p>
             <div className="mt-[18px] flex flex-wrap gap-2">
-              <a href={CONTACT_EMAIL_URL} aria-label={t("راسلنا بالإيميل", "Email us")} className={socCls}>
+              <a href={CONTACT_EMAIL_URL} aria-label={t("راسلنا عبر البريد", "Email us")} className={socCls}>
                 <Mail size={18} aria-hidden="true" />
               </a>
               <a href={FACEBOOK_URL} target="_blank" rel="noreferrer" aria-label={t("صفحة فيسبوك", "Facebook page")} className={socCls}>
@@ -112,7 +112,7 @@ export function Footer() {
             <nav aria-label={t("روابط التواصل", "Contact links")}>
               {WHATSAPP_URL && (
                 <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className={navLinkCls}>
-                  {t("كلمنا على واتساب", "Chat on WhatsApp")}
+                  {t("تواصل معنا عبر واتساب", "Chat on WhatsApp")}
                 </a>
               )}
               <a href={CONTACT_EMAIL_URL} dir="ltr" className={navLinkCls}>{CONTACT_EMAIL}</a>
@@ -124,7 +124,7 @@ export function Footer() {
         <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-6 text-[14px] text-[var(--ink-3)]">
           <span>
             {t(
-              "© 2026 xlcodex. نبني مواقع أسرع، ونخليها دايم مستقرة.",
+              "© 2026 xlcodex. نبني مواقع أسرع ونُبقيها مستقرة دائمًا.",
               "© 2026 xlcodex. We build faster sites and keep them stable."
             )}
           </span>
@@ -133,7 +133,7 @@ export function Footer() {
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="min-h-[40px] rounded-full px-3 transition-colors hover:text-[var(--ink)]"
           >
-            {t("ارجع فوق ↑", "Back to top ↑")}
+            {t("العودة إلى الأعلى ↑", "Back to top ↑")}
           </button>
         </div>
       </div>

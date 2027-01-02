@@ -30,7 +30,7 @@ function CaseStudyContent() {
             className="inline-flex min-h-[40px] items-center gap-2 text-[var(--ink)] transition-opacity hover:opacity-70"
           >
             <BackArrow className="size-4" aria-hidden="true" />
-            <span>{t("ارجع للأعمال", "Back to Works")}</span>
+            <span>{t("العودة إلى الأعمال", "Back to Works")}</span>
           </Link>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -40,14 +40,14 @@ function CaseStudyContent() {
               rel="noreferrer"
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--line-2)] bg-white px-4 py-1.5 text-[#0b0b09] transition-opacity hover:opacity-80 dark:bg-[#1a221e] dark:text-[#f1f4f2]"
             >
-              <span>{t("جرب الموقع", "Try live demo")}</span>
+              <span>{t("جرّب الموقع", "Try live demo")}</span>
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
             <Link
               href={quoteHref}
               className="inline-flex min-h-[40px] items-center rounded-full bg-[var(--emerald)] px-4 py-1.5 font-bold text-[#062115] transition-opacity hover:opacity-90"
             >
-              {t("اطلب مشروع مشابه", "Request similar")}
+              {t("اطلب مشروعًا مشابهًا", "Request similar")}
             </Link>
           </div>
         </div>
@@ -96,7 +96,7 @@ function CaseStudyContent() {
           </div>
 
           <div className="inline-flex items-center gap-2 text-xs text-white/75">
-            <span>{t("انزل تحت عشان تشوف التفاصيل", "Scroll down for full details")}</span>
+            <span>{t("مرّر للأسفل لعرض التفاصيل", "Scroll down for full details")}</span>
             <ArrowDown className="size-3.5 text-[#34d399]" aria-hidden="true" />
           </div>
         </div>
@@ -126,7 +126,7 @@ function CaseStudyContent() {
               </div>
               <div className="rounded-[24px] border border-[var(--line)] bg-white p-6 dark:bg-[#131815]">
                 <h3 className="text-base font-extrabold text-[var(--ink)]">
-                  {t("اللي بنيناه", "What we built")}
+                  {t("ما بنيناه", "What we built")}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--ink-2)]">
                   {L(project.build)}
@@ -192,7 +192,7 @@ function CaseStudyContent() {
           <div className="flex flex-col justify-between gap-6 rounded-[28px] border border-[var(--line)] bg-white p-8 dark:bg-[#131815] lg:col-span-7">
             <h3 className="text-2xl font-black text-[var(--ink)] sm:text-3xl">
               {t(
-                "تبي نسوي لك موقع أو نظام بنفس الوضوح والترتيب؟",
+                "هل تريد موقعًا أو نظامًا بالوضوح والترتيب نفسيهما؟",
                 "Want a site or system built with the same clarity?"
               )}
             </h3>
@@ -201,7 +201,7 @@ function CaseStudyContent() {
                 href={quoteHref}
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[var(--emerald)] px-6 py-2.5 text-sm font-bold text-[#062115] transition-opacity hover:opacity-90"
               >
-                <span>{t("اطلب مشروع مشابه", "Request similar")}</span>
+                <span>{t("اطلب مشروعًا مشابهًا", "Request similar")}</span>
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
               <a
@@ -210,7 +210,7 @@ function CaseStudyContent() {
                 rel="noreferrer"
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-[var(--line-2)] px-6 py-2.5 text-sm font-bold text-[var(--ink)] transition-opacity hover:opacity-80"
               >
-                <span>{t("جرب الموقع", "Try live demo")}</span>
+                <span>{t("جرّب الموقع", "Try live demo")}</span>
                 <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
             </div>
@@ -227,7 +227,7 @@ function CaseStudyContent() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
             <div className="relative z-10">
-              <span className="text-xs text-white/75">{t("المشروع اللي بعده", "Next project")}</span>
+              <span className="text-xs text-white/75">{t("المشروع التالي", "Next project")}</span>
               <div className="mt-1 flex items-center justify-between gap-2">
                 <span className="text-xl font-bold">{L(nextProject.title)}</span>
                 <ArrowUpRight className="size-5 shrink-0 text-[#34d399]" aria-hidden="true" />

@@ -11,13 +11,13 @@ import { cn } from "@/lib/utils";
 type Bi = { ar: string; en: string };
 
 const FAQ: { q: Bi; a: Bi }[] = [
-  { q: { ar: "كم يكلف المشروع؟", en: "How much does a project cost?" }, a: { ar: "يعتمد على وش تحتاج بالضبط. بعد ما نسمع فكرتك، نرسل لك السعر مكتوب وواضح قبل ما نبدأ، وما فيه أي رسوم مخفية.", en: "It depends on what you need. Once we hear your idea, we send a written price before starting, with no hidden fees." } },
-  { q: { ar: "كم ياخذ وقت عشان يجهز؟", en: "How long does it take?" }, a: { ar: "أغلب المواقع والمتاجر تجهز خلال أسبوعين إلى ثلاثة، والأنظمة الخاصة تاخذ حول أربعة أسابيع.", en: "Most websites and stores launch in two to three weeks. Custom systems take about four." } },
-  { q: { ar: "وش تحتاجون مني عشان نبدأ؟", en: "What do you need from me to start?" }, a: { ar: "فكرة بسيطة عن شغلك وهدفك، وإذا عندك شعار أو صور أرسلها لنا. والباقي علينا.", en: "A quick summary of your business and goals, plus any logo or photos you already have. We handle the rest." } },
-  { q: { ar: "الموقع يشتغل عربي وإنجليزي؟", en: "Will my site be in Arabic and English?" }, a: { ar: "إيه، نبني لك الموقع عربي وإنجليزي مضبوط من البداية، ومرتب على الجوال والكمبيوتر.", en: "Yes. We build Arabic and English properly from day one, on both phone and desktop." } },
-  { q: { ar: "هل الموقع والكود يصيرون ملكي؟", en: "Do I own the website and code?" }, a: { ar: "أكيد. بعد التسليم، الدومين والموقع والكود كله باسمك أنت.", en: "Yes. When we hand it over, the domain, website, and code belong to you." } },
-  { q: { ar: "تتابعون الموقع بعد ما يطلق؟", en: "Do you help after launch?" }, a: { ar: "إيه، موجودين لأي تحديث أو تعديل أو مشكلة، ومعنا نسخ احتياطية ومتابعة مستمرة.", en: "Yes. We keep backups, monitor the site, and stay around for updates or fixes." } },
-  { q: { ar: "تسوون أنظمة خاصة حسب شغلنا؟", en: "Can you build a custom system?" }, a: { ar: "إيه، مثل أنظمة إدارة العملاء ولوحات المتابعة وربط الخدمات اللي تستخدمونها يوميًا.", en: "Yes, like CRMs, dashboards, and integrations with the tools your team already uses." } },
+  { q: { ar: "كم تبلغ تكلفة المشروع؟", en: "How much does a project cost?" }, a: { ar: "تعتمد التكلفة على متطلباتك بدقة. بعد أن نستمع إلى فكرتك، نرسل إليك السعر مكتوبًا وواضحًا قبل البدء، دون أي رسوم مخفية.", en: "It depends on what you need. Once we hear your idea, we send a written price before starting, with no hidden fees." } },
+  { q: { ar: "كم يستغرق التنفيذ؟", en: "How long does it take?" }, a: { ar: "تُسلَّم معظم المواقع والمتاجر خلال أسبوعين إلى ثلاثة أسابيع، وتستغرق الأنظمة المخصصة نحو أربعة أسابيع.", en: "Most websites and stores launch in two to three weeks. Custom systems take about four." } },
+  { q: { ar: "ما الذي تحتاجونه مني للبدء؟", en: "What do you need from me to start?" }, a: { ar: "نبذة موجزة عن نشاطك وأهدافك، وشعارك وصورك إن وُجدت. وما عدا ذلك علينا.", en: "A quick summary of your business and goals, plus any logo or photos you already have. We handle the rest." } },
+  { q: { ar: "هل يعمل الموقع بالعربية والإنجليزية؟", en: "Will my site be in Arabic and English?" }, a: { ar: "نعم، نبني الموقع بلغتين منذ البداية، بتنسيق سليم على الجوال وسطح المكتب.", en: "Yes. We build Arabic and English properly from day one, on both phone and desktop." } },
+  { q: { ar: "هل يكون الموقع والكود ملكًا لي؟", en: "Do I own the website and code?" }, a: { ar: "بالتأكيد. بعد التسليم، تُسجَّل الملكية باسمك: النطاق والموقع والكود بالكامل.", en: "Yes. When we hand it over, the domain, website, and code belong to you." } },
+  { q: { ar: "هل تتابعون الموقع بعد الإطلاق؟", en: "Do you help after launch?" }, a: { ar: "نعم، نتولى أي تحديث أو تعديل أو عطل، مع نسخ احتياطية ومتابعة مستمرة.", en: "Yes. We keep backups, monitor the site, and stay around for updates or fixes." } },
+  { q: { ar: "هل تنفذون أنظمة مخصصة لطبيعة عملنا؟", en: "Can you build a custom system?" }, a: { ar: "نعم، مثل أنظمة إدارة العملاء ولوحات المتابعة وربط الخدمات التي تستخدمونها يوميًا.", en: "Yes, like CRMs, dashboards, and integrations with the tools your team already uses." } },
 ];
 
 const TECH = [
@@ -38,19 +38,19 @@ const TECH = [
 const RIBBON = [
   { ar: "مواقع سريعة", en: "Fast websites" },
   { ar: "متاجر إلكترونية", en: "Online stores" },
-  { ar: "أنظمة خاصة", en: "Custom systems" },
+  { ar: "أنظمة مخصصة", en: "Custom systems" },
   { ar: "حجز العيادات", en: "Clinic booking" },
-  { ar: "منيو رقمي", en: "QR menus" },
-  { ar: "شغل نظيف", en: "Clean builds" },
+  { ar: "قائمة طعام رقمية", en: "QR menus" },
+  { ar: "تنفيذ نظيف", en: "Clean builds" },
 ];
 
 const JOURNEY = [
-  { ar: "خطة واضحة مع السعر مكتوب", en: "Clear plan and written price", time: { ar: "اليوم 1–2", en: "Day 1–2" } },
-  { ar: "تصميم مبدئي تشوفه وتعتمد عليه", en: "First design for your review", time: { ar: "الأسبوع 1", en: "Week 1" } },
-  { ar: "الموقع يجهز على الجوال والكمبيوتر", en: "Site built for phone and desktop", time: { ar: "الأسبوع 2", en: "Week 2" } },
-  { ar: "نشبك لك التواصل والدفع أو الحجز", en: "Contact, payments, or booking connected", time: { ar: "الأسبوع 2–3", en: "Week 2–3" } },
-  { ar: "نراجع كل صفحة ونجرب كل شي", en: "Every page reviewed and tested", time: { ar: "قبل الإطلاق", en: "Before launch" } },
-  { ar: "ننشر الموقع ونسلمه لك كامل", en: "Site goes live and hands over to you", time: { ar: "يوم الإطلاق", en: "Launch day" } },
+  { ar: "خطة واضحة وسعر مكتوب", en: "Clear plan and written price", time: { ar: "اليوم 1-2", en: "Day 1-2" } },
+  { ar: "تصميم أولي تراجعه وتعتمده", en: "First design for your review", time: { ar: "الأسبوع 1", en: "Week 1" } },
+  { ar: "بناء الموقع للجوال وسطح المكتب", en: "Site built for phone and desktop", time: { ar: "الأسبوع 2", en: "Week 2" } },
+  { ar: "ربط التواصل والدفع أو الحجز", en: "Contact, payments, or booking connected", time: { ar: "الأسبوع 2-3", en: "Week 2-3" } },
+  { ar: "مراجعة كل صفحة واختبار كل عنصر", en: "Every page reviewed and tested", time: { ar: "قبل الإطلاق", en: "Before launch" } },
+  { ar: "نشر الموقع وتسليمه إليك كاملًا", en: "Site goes live and hands over to you", time: { ar: "يوم الإطلاق", en: "Launch day" } },
 ];
 
 const SERVICE_ICONS = [MonitorSmartphone, Layers, Sparkles, Palette];
@@ -116,7 +116,7 @@ function Compare({ after, before, title }: { after: string; before: string; titl
       >
         <img src={after} alt={t(`الواجهة الرئيسية لمشروع ${title}`, `Main view of ${title}`)} />
         <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-          <img src={before} alt={t(`واجهة ثانية لمشروع ${title}`, `Secondary view of ${title}`)} className="lx-compare__before" />
+          <img src={before} alt={t(`واجهة أخرى لمشروع ${title}`, `Secondary view of ${title}`)} className="lx-compare__before" />
         </div>
         <span className="lx-pill lx-compare__lab" style={{ left: 12 }}>{t("عرض ثانوي", "Secondary")}</span>
         <span className="lx-pill lx-pill--g lx-compare__lab" style={{ right: 12 }}>{t("الواجهة الرئيسية", "Main view")}</span>
@@ -127,7 +127,7 @@ function Compare({ after, before, title }: { after: string; before: string; titl
         </div>
       </div>
       <p style={{ textAlign: "center", fontSize: 13, color: "var(--ink-3)", marginTop: 10 }}>
-        {t("اسحب يمين ويسار أو استخدم الأسهم في الكيبورد عشان تشوف الصفحتين", "Drag left/right or use arrow keys to compare both views")}
+        {t("اسحب يمينًا ويسارًا أو استخدم أسهم لوحة المفاتيح لمقارنة الصفحتين", "Drag left/right or use arrow keys to compare both views")}
       </p>
     </div>
   );
@@ -173,7 +173,7 @@ export default function HomePage() {
               <span className="lx-chip__av"><img src="/logos/xlcodex-monogram-light.svg" alt="" /></span>
               <span style={{ textAlign: "start" }}>
                 <b>xlcodex</b>
-                <small>{t("استوديو · نُسلّمك خلال 2–3 أسابيع", "Studio · delivered in 2–3 weeks")}</small>
+                <small>{t("استوديو، نسلّم مشروعك خلال 2-3 أسابيع", "Studio, delivered in 2-3 weeks")}</small>
               </span>
             </Link>
           </div>
@@ -181,32 +181,32 @@ export default function HomePage() {
           <h1
             className="lx-h1"
             style={{ marginTop: 32 }}
-            aria-label={t("نُصمّم موقعك على مقاس شُغلك.", "We design your site around your business.")}
+            aria-label={t("نصمّم موقعك على مقاس عملك.", "We design your site around your business.")}
           >
             {t(
-              <>نُصمّم موقعك على مقاس{" "}<span className="lx-grad">شُغلك.</span></>,
+              <>نصمّم موقعك على مقاس{" "}<span className="lx-grad">عملك.</span></>,
               <>We design your site around{" "}<span className="lx-grad">your business.</span></>
             )}
           </h1>
           <p className="lx-lede" style={{ marginTop: 22 }}>
             {t(
-              "نُصمّم ونُبرمج مواقع سريعة، متاجر إلكترونية، وأنظمة على مقاس شُغلك بكود نظيف يَكبَر معك.",
+              "نصمّم ونبرمج مواقع سريعة ومتاجر إلكترونية وأنظمة مخصصة على مقاس عملك، بكود نظيف ينمو معك.",
               "We design and build fast websites, online stores, and custom systems that grow with your business."
             )}
           </p>
           {/* Hero CTAs are immediately visible and interactive on load */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center", marginTop: 32 }}>
-            <Btn href="/quote/request" variant="lx-btn--green">{t("ابدأ مشروعك الحين", "Start your project")}</Btn>
-            <Btn href="/#projects" variant="lx-btn--light">{t("شُف أعمالنا", "See our work")}</Btn>
+            <Btn href="/quote/request" variant="lx-btn--green">{t("ابدأ مشروعك الآن", "Start your project")}</Btn>
+            <Btn href="/#projects" variant="lx-btn--light">{t("اطّلع على أعمالنا", "See our work")}</Btn>
           </div>
           <p className="lx-note" style={{ marginTop: 16 }}>
             <Check size={16} color="#00bc6d" aria-hidden="true" />{" "}
-            {t("كل شي واضح قبل ما نبدأ، والكود والموقع يتسلّمون لك كاملين.", "You get the full plan upfront and own the code on handover.")}
+            {t("كل شيء واضح قبل البدء، ويُسلَّم إليك الكود والموقع كاملين.", "You get the full plan upfront and own the code on handover.")}
           </p>
 
           <div style={{ marginTop: "clamp(40px, 6vw, 72px)" }}>
             <p className="lx-kicker" style={{ marginBottom: 0 }}>
-              {t("شركات نعتمد على تقنياتها ونعتز فيها", "Technology & Ecosystem Leaders")}
+              {t("شركات نعتمد على تقنياتها ونعتزّ بها", "Technology & Ecosystem Leaders")}
             </p>
             <ul className="sr-only">
               {PARTNER_LEADERS.map((p) => (
@@ -244,7 +244,7 @@ export default function HomePage() {
             </h2>
             <p className="lx-lede" style={{ marginTop: 16 }}>
               {t(
-                "كل المشاريع المعروضة هنا نماذج حية تجريبية تقدر تفتحها وتجربها بنفسك.",
+                "جميع المشاريع المعروضة هنا نماذج حية تجريبية، يمكنك فتحها وتجربتها بنفسك.",
                 "Every project below is an interactive live concept demo you can open and explore."
               )}
             </p>
@@ -278,7 +278,7 @@ export default function HomePage() {
               <p style={{ color: "var(--ink-2)" }}>{L(project.story)}</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 {project.metrics.map((m) => (
-                  <span key={m.value.en + m.label.en} className="lx-pill lx-pill--g">{L(m.value)} · {L(m.label)}</span>
+                  <span key={m.value.en + m.label.en} className="lx-pill lx-pill--g">{L(m.value)}، {L(m.label)}</span>
                 ))}
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "center", paddingTop: 4 }}>
@@ -287,14 +287,14 @@ export default function HomePage() {
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
                 <a href={project.liveUrl} target="_blank" rel="noreferrer" className="lx-link">
-                  <span>{t("جرب الموقع", "Try live demo")}</span>
+                  <span>{t("جرّب الموقع", "Try live demo")}</span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
                 <Link
                   href={`/quote/request?service=${project.quoteServiceId}&project=${project.slug}`}
                   className="lx-link"
                 >
-                  <span>{t("اطلب مشروع مشابه", "Request similar")}</span>
+                  <span>{t("اطلب مشروعًا مشابهًا", "Request similar")}</span>
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
               </div>
@@ -312,18 +312,18 @@ export default function HomePage() {
       <section className="lx-section" style={{ paddingTop: 0 }}>
         <div className="lx-shell">
           <div className="lx-center lx-reveal">
-            <span className="lx-kicker">{t("ابدأ باللي تحتاجه", "Start with what you need")}</span>
+            <span className="lx-kicker">{t("ابدأ بما تحتاجه", "Start with what you need")}</span>
             <h2
               className="lx-h2"
-              aria-label={t("وش يحتاج مشروعك؟", "What does your project need?")}
+              aria-label={t("ما الذي يحتاجه مشروعك؟", "What does your project need?")}
             >
               {t(
-                <>وش يحتاج{" "}<span className="lx-grad">مشروعك؟</span></>,
+                <>ما الذي يحتاجه{" "}<span className="lx-grad">مشروعك؟</span></>,
                 <>What does your{" "}<span className="lx-grad">project need?</span></>
               )}
             </h2>
             <p className="lx-lede" style={{ marginTop: 16 }}>
-              {t("اختَر الخدمة وشُف وش بتستلم بالضبط.", "Pick a service to see what is included.")}
+              {t("اختر الخدمة لتعرف ما ستتسلّمه بالتحديد.", "Pick a service to see what is included.")}
             </p>
           </div>
           <div className="lx-needs lx-reveal">
@@ -362,7 +362,7 @@ export default function HomePage() {
           <div key={c} className={`lx-ribbon lx-ribbon--${c}`}>
             <div className="lx-ribbon__track">
               {[...RIBBON, ...RIBBON, ...RIBBON].map((r, i) => (
-                <span key={i}>{L(r)} ✦</span>
+                <span key={i}>{L(r)}</span>
               ))}
             </div>
           </div>
@@ -376,15 +376,15 @@ export default function HomePage() {
             <span className="lx-kicker">{t("خدماتنا", "Services")}</span>
             <h2
               className="lx-h2"
-              aria-label={t("خدمة واضحة لكل شغل", "Clear services for your business")}
+              aria-label={t("خدمات واضحة لكل نشاط", "Clear services for your business")}
             >
               {t(
-                <><span className="lx-mark">خدمة</span>{" "}واضحة لكل شغل</>,
+                <><span className="lx-mark">خدمات</span>{" "}واضحة لكل نشاط</>,
                 <>Clear{" "}<span className="lx-mark">services</span>{" "}for your business</>
               )}
             </h2>
             <p className="lx-lede" style={{ marginTop: 16 }}>
-              {t("تعرف وش بتستلم قبل ما نبدأ بأي خطوة.", "You know what we are building before work starts.")}
+              {t("تعرف ما ستتسلّمه قبل أن نبدأ أي خطوة.", "You know what we are building before work starts.")}
             </p>
           </div>
           <div className="lx-sgrid">
@@ -419,18 +419,18 @@ export default function HomePage() {
       {/* PROCESS */}
       <section id="process" className="lx-night lx-reveal scroll-mt-24">
         <div className="lx-shell">
-          <span className="lx-kicker">{t("كيف نشتغل", "How we work")}</span>
+          <span className="lx-kicker">{t("كيف نعمل", "How we work")}</span>
           <h2
             className="lx-h2"
-            aria-label={t("من أول رسالة لين موقعك يشتغل", "From first message to a live site")}
+            aria-label={t("من أول رسالة حتى يعمل موقعك", "From first message to a live site")}
           >
             {t(
-              <>من أول رسالة<br />لين{" "}<span className="lx-grad">موقعك يشتغل</span></>,
+              <>من أول رسالة<br />حتى{" "}<span className="lx-grad">يعمل موقعك</span></>,
               <>From first message<br />to a{" "}<span className="lx-grad">live site</span></>
             )}
           </h2>
           <p className="lx-lede" style={{ marginTop: 16 }}>
-            {t("6 خطوات بسيطة وواضحة. طول الوقت تعرف وين وصل شغلك ووش بتستلم.", "6 simple steps so you always know where your project stands.")}
+            {t("ست خطوات بسيطة وواضحة. تعرف في كل وقت أين بلغ مشروعك وما الذي ستتسلّمه.", "6 simple steps so you always know where your project stands.")}
           </p>
           <div className="lx-proc">
             <div className="lx-term">
@@ -460,7 +460,7 @@ export default function HomePage() {
                   <span className="lx-step__n" aria-hidden="true">{i + 1}</span>
                   <span>
                     <b>{L(s.title)}</b>
-                    <p>{s.bullets.map((b) => L(b)).join(" · ")}</p>
+                    <p>{s.bullets.map((b) => L(b)).join("، ")}</p>
                   </span>
                   <span className="lx-step__bar" aria-hidden="true" />
                 </button>
@@ -474,33 +474,33 @@ export default function HomePage() {
       <section id="why-xlcodex" className="lx-section scroll-mt-24">
         <div className="lx-shell lx-about">
           <div className="lx-reveal">
-            <span className="lx-kicker">{t("مين يشتغل على مشروعك؟", "Who works on your project?")}</span>
+            <span className="lx-kicker">{t("من يعمل على مشروعك؟", "Who works on your project?")}</span>
             <h2
               className="lx-h2"
-              aria-label={t("حنّا، بأنفسنا.", "Us, directly.")}
+              aria-label={t("نحن، بأنفسنا.", "Us, directly.")}
             >
               {t(
-                <>حنّا،{" "}<span className="lx-grad">بأنفسنا.</span></>,
+                <>نحن،{" "}<span className="lx-grad">بأنفسنا.</span></>,
                 <>Us,{" "}<span className="lx-grad">directly.</span></>
               )}
             </h2>
             <p className="lx-lede" style={{ marginTop: 16 }}>
               {t(
-                "تتكلم مع نفس الفريق اللي يصمم ويبني موقعك، بدون وسطاء. نسمع فكرتك، نشتغل عليها بعناية، ونشرح لك كل خطوة ببساطة.",
+                "تتحدث مباشرة مع الفريق نفسه الذي يصمم موقعك ويبنيه، دون وسطاء. نصغي إلى فكرتك، ونعمل عليها بعناية، ونشرح لك كل خطوة ببساطة.",
                 "You talk directly with the team designing and building your site. We listen, build carefully, and explain every step in plain language."
               )}
             </p>
             <div className="lx-stats">
-              <div className="lx-stat"><b><span dir="ltr">2–3</span></b><span>{t("أسابيع لين يطلق موقعك", "weeks until launch")}</span></div>
-              <div className="lx-stat lx-stat--mint"><b>100%</b><span>{t("الموقع ملكك بالكامل", "yours when we hand over")}</span></div>
+              <div className="lx-stat"><b><span dir="ltr">2-3</span></b><span>{t("أسابيع حتى إطلاق موقعك", "weeks until launch")}</span></div>
+              <div className="lx-stat lx-stat--mint"><b>100%</b><span>{t("ملكية الموقع لك بالكامل", "yours when we hand over")}</span></div>
             </div>
             <div className="lx-feats">
               {WHY_ITEMS.slice(0, 2).map((w) => (
-                <div key={w.number} className="lx-feat"><i aria-hidden="true">✦</i><b>{L(w.title)}</b><small>{L(w.description)}</small></div>
+                <div key={w.number} className="lx-feat"><i aria-hidden="true"><Check size={20} /></i><b>{L(w.title)}</b><small>{L(w.description)}</small></div>
               ))}
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-              <Btn href="/#process">{t("كيف نشتغل؟", "How we work")}</Btn>
+              <Btn href="/#process">{t("كيف نعمل؟", "How we work")}</Btn>
               <Btn href="/quote/request" variant="lx-btn--light">{t("تواصل معنا", "Get in touch")}</Btn>
             </div>
           </div>
@@ -509,8 +509,8 @@ export default function HomePage() {
               <img src="/logos/xlcodex-monogram-light.svg" alt="xlcodex" className="lx-float" style={{ width: 130, display: "block", filter: "drop-shadow(0 18px 40px rgba(0,188,109,0.45))" }} />
             </div>
             <div className="lx-glass">
-              <b><span className="lx-dot" aria-hidden="true" />{t("فاضين لمشروعك الجاي", "Open for new projects")}</b>
-              <small>{t("نرد عليك خلال 24 ساعة", "We reply within 24 hours")}</small>
+              <b><span className="lx-dot" aria-hidden="true" />{t("متاحون لمشروعك القادم", "Open for new projects")}</b>
+              <small>{t("نردّ عليك خلال 24 ساعة", "We reply within 24 hours")}</small>
             </div>
           </div>
         </div>
@@ -519,7 +519,7 @@ export default function HomePage() {
       {/* TECH */}
       <section style={{ paddingBottom: 40 }}>
         <p className="lx-center" style={{ color: "var(--ink-3)", fontSize: 14, marginBottom: 20 }}>
-          {t("أدوات نشتغل عليها كل يوم", "Tools we use every day")}
+          {t("أدوات نعمل بها كل يوم", "Tools we use every day")}
         </p>
         <ul className="sr-only">
           {TECH.map((item) => (
@@ -541,13 +541,13 @@ export default function HomePage() {
       <section id="faq" className="lx-section scroll-mt-24">
         <div className="lx-shell">
           <div className="lx-center lx-reveal">
-            <span className="lx-kicker">{t("أسئلة تتكرر", "FAQ")}</span>
+            <span className="lx-kicker">{t("أسئلة شائعة", "FAQ")}</span>
             <h2
               className="lx-h2"
-              aria-label={t("عندك سؤال؟", "Have a question?")}
+              aria-label={t("هل لديك سؤال؟", "Have a question?")}
             >
               {t(
-                <>عندك{" "}<span className="lx-grad">سؤال؟</span></>,
+                <>هل لديك{" "}<span className="lx-grad">سؤال؟</span></>,
                 <>Have a{" "}<span className="lx-grad">question?</span></>
               )}
             </h2>
@@ -572,22 +572,22 @@ export default function HomePage() {
           <div>
             <h2
               className="lx-h2"
-              aria-label={t("خلنا نبني موقعك سريع وجاهز.", "Let's get your site live and fast.")}
+              aria-label={t("لنبنِ موقعك سريعًا وجاهزًا.", "Let's get your site live and fast.")}
             >
               {t(
-                <>خلنا نبني موقعك{" "}<span className="lx-mark">سريع وجاهز.</span></>,
+                <>لنبنِ موقعك{" "}<span className="lx-mark">سريعًا وجاهزًا.</span></>,
                 <>Let&apos;s get your site{" "}<span className="lx-mark">live and fast.</span></>
               )}
             </h2>
             <p className="lx-lede" style={{ marginTop: 16, color: "var(--emerald-ink)" }}>
-              {t("اكتب لنا فكرتك بأسلوبك العادي، وحنّا بنوضح لك الخطوة الجاية.", "Tell us your idea in your own words and we'll map out the next step.")}
+              {t("اكتب لنا فكرتك بأسلوبك المعتاد، وسنوضح لك الخطوة التالية.", "Tell us your idea in your own words and we'll map out the next step.")}
             </p>
           </div>
           <div style={{ display: "grid", gap: 12 }}>
             {WHATSAPP_URL && (
               <a href={WHATSAPP_URL} className="lx-cbtn" target="_blank" rel="noreferrer">
                 <img src="/logos/tools/whatsapp.svg" alt="" width={22} height={22} style={{ flexShrink: 0, filter: "brightness(0)" }} />
-                <span>{t("كلمنا على واتساب", "Chat on WhatsApp")}</span>
+                <span>{t("تواصل معنا عبر واتساب", "Chat on WhatsApp")}</span>
               </a>
             )}
             <a href={CONTACT_EMAIL_URL} className="lx-cbtn">
@@ -596,7 +596,7 @@ export default function HomePage() {
             </a>
             <Link href="/quote/request" className="lx-cbtn lx-cbtn--ink">
               <Send size={19} style={{ flexShrink: 0 }} aria-hidden="true" />
-              <span>{t("أرسل طلبك من النموذج", "Send a request form")}</span>
+              <span>{t("أرسل طلبك عبر النموذج", "Send a request form")}</span>
             </Link>
           </div>
         </div>
